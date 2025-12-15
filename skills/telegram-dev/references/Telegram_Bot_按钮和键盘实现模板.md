@@ -1,89 +1,89 @@
-# Telegram Bot 按钮与键盘实现指南
+# Telegram Bot 按鈕與鍵盤實現指南
 
-> 完整的 Telegram Bot 交互式功能开发参考
-
----
-
-## 📋 目录
-
-1. [按钮和键盘类型](#按钮和键盘类型)
-2. [实现方式对比](#实现方式对比)
-3. [核心代码示例](#核心代码示例)
-4. [最佳实践](#最佳实践)
+> 完整的 Telegram Bot 互動式功能開發參考
 
 ---
 
-## 按钮和键盘类型
+## 📋 目錄
 
-### 1. Inline Keyboard（内联键盘）
+1. [按鈕和鍵盤型別](#按鈕和鍵盤型別)
+2. [實現方式對比](#實現方式對比)
+3. [核心程式碼示例](#核心程式碼示例)
+4. [最佳實踐](#最佳實踐)
 
-**特点**：
-- 显示在消息下方
-- 点击后触发回调，不发送消息
-- 支持回调数据、URL、切换查询等
+---
 
-**应用场景**：确认/取消、菜单导航、分页控制、设置选项
+## 按鈕和鍵盤型別
 
-### 2. Reply Keyboard（底部虚拟键盘）
+### 1. Inline Keyboard（內聯鍵盤）
 
-**特点**：
-- 显示在输入框上方
-- 点击后发送文本消息
-- 可设置持久化或一次性
+**特點**：
+- 顯示在訊息下方
+- 點選後觸發回撥，不傳送訊息
+- 支援回撥資料、URL、切換查詢等
 
-**应用场景**：快捷命令、常用操作、表单输入、主菜单
+**應用場景**：確認/取消、選單導航、分頁控制、設定選項
 
-### 3. Bot Command Menu（命令菜单）
+### 2. Reply Keyboard（底部虛擬鍵盤）
 
-**特点**：
-- 显示在输入框左侧 "/" 按钮
-- 通过 BotFather 或 API 设置
+**特點**：
+- 顯示在輸入框上方
+- 點選後傳送文字訊息
+- 可設定持久化或一次性
+
+**應用場景**：快捷命令、常用操作、表單輸入、主選單
+
+### 3. Bot Command Menu（命令選單）
+
+**特點**：
+- 顯示在輸入框左側 "/" 按鈕
+- 透過 BotFather 或 API 設定
 - 提供命令列表和描述
 
-**应用场景**：功能索引、新用户引导、快速命令访问
+**應用場景**：功能索引、新使用者引導、快速命令訪問
 
-### 4. 类型对比
+### 4. 型別對比
 
 | 特性 | Inline | Reply | Command Menu |
 |------|--------|-------|--------------|
-| 位置 | 消息下方 | 输入框上方 | "/" 菜单 |
-| 触发 | 回调查询 | 文本消息 | 命令 |
-| 持久化 | 随消息 | 可配置 | 始终存在 |
-| 场景 | 临时交互 | 常驻功能 | 命令索引 |
+| 位置 | 訊息下方 | 輸入框上方 | "/" 選單 |
+| 觸發 | 回撥查詢 | 文字訊息 | 命令 |
+| 持久化 | 隨訊息 | 可配置 | 始終存在 |
+| 場景 | 臨時互動 | 常駐功能 | 命令索引 |
 
 ---
 
-## 实现方式对比
+## 實現方式對比
 
-### python-telegram-bot（推荐 Bot 开发）
+### python-telegram-bot（推薦 Bot 開發）
 
-**优点**：
-- 官方推荐，完整的 Handler 系统
-- 丰富的按钮和键盘支持
-- 异步版本性能优异
+**優點**：
+- 官方推薦，完整的 Handler 系統
+- 豐富的按鈕和鍵盤支援
+- 非同步版本效能優異
 
-**安装**：
+**安裝**：
 ```bash
 pip install python-telegram-bot==20.7
 ```
 
-### Telethon（适合用户账号自动化）
+### Telethon（適合使用者賬號自動化）
 
-**优点**：
-- 完整的 MTProto API 访问
-- 可使用用户账号和 Bot
-- 强大的消息监听能力
+**優點**：
+- 完整的 MTProto API 訪問
+- 可使用使用者賬號和 Bot
+- 強大的訊息監聽能力
 
-**安装**：
+**安裝**：
 ```bash
 pip install telethon cryptg
 ```
 
 ---
 
-## 核心代码示例
+## 核心程式碼示例
 
-### 1. Inline Keyboard 实现
+### 1. Inline Keyboard 實現
 
 **python-telegram-bot：**
 ```python
@@ -91,30 +91,30 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """显示内联键盘"""
+    """顯示內聯鍵盤"""
     keyboard = [
         [
-            InlineKeyboardButton("📊 查看数据", callback_data="view_data"),
-            InlineKeyboardButton("⚙️ 设置", callback_data="settings"),
+            InlineKeyboardButton("📊 檢視資料", callback_data="view_data"),
+            InlineKeyboardButton("⚙️ 設定", callback_data="settings"),
         ],
         [
-            InlineKeyboardButton("🔗 访问网站", url="https://example.com"),
+            InlineKeyboardButton("🔗 訪問網站", url="https://example.com"),
         ],
     ]
     reply_markup = InlineKeyboardMarkup(keyboard)
-    await update.message.reply_text("请选择：", reply_markup=reply_markup)
+    await update.message.reply_text("請選擇：", reply_markup=reply_markup)
 
 async def button_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """处理按钮点击"""
+    """處理按鈕點選"""
     query = update.callback_query
-    await query.answer()  # 必须调用
+    await query.answer()  # 必須呼叫
 
     if query.data == "view_data":
-        await query.edit_message_text("显示数据...")
+        await query.edit_message_text("顯示資料...")
     elif query.data == "settings":
-        await query.edit_message_text("设置选项...")
+        await query.edit_message_text("設定選項...")
 
-# 注册处理器
+# 註冊處理器
 app = Application.builder().token("TOKEN").build()
 app.add_handler(CommandHandler("start", start))
 app.add_handler(CallbackQueryHandler(button_callback))
@@ -130,47 +130,47 @@ client = TelegramClient('bot', api_id, api_hash).start(bot_token=BOT_TOKEN)
 @client.on(events.NewMessage(pattern='/start'))
 async def start(event):
     buttons = [
-        [Button.inline("📊 查看数据", b"view_data"), Button.inline("⚙️ 设置", b"settings")],
-        [Button.url("🔗 访问网站", "https://example.com")]
+        [Button.inline("📊 檢視資料", b"view_data"), Button.inline("⚙️ 設定", b"settings")],
+        [Button.url("🔗 訪問網站", "https://example.com")]
     ]
-    await event.respond("请选择：", buttons=buttons)
+    await event.respond("請選擇：", buttons=buttons)
 
 @client.on(events.CallbackQuery)
 async def callback(event):
     if event.data == b"view_data":
-        await event.edit("显示数据...")
+        await event.edit("顯示資料...")
     elif event.data == b"settings":
-        await event.edit("设置选项...")
+        await event.edit("設定選項...")
 
 client.run_until_disconnected()
 ```
 
-### 2. Reply Keyboard 实现
+### 2. Reply Keyboard 實現
 
 **python-telegram-bot：**
 ```python
 from telegram import KeyboardButton, ReplyKeyboardMarkup, ReplyKeyboardRemove
 
 async def menu(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """显示底部键盘"""
+    """顯示底部鍵盤"""
     keyboard = [
-        [KeyboardButton("📊 查看数据"), KeyboardButton("⚙️ 设置")],
-        [KeyboardButton("📚 帮助"), KeyboardButton("❌ 隐藏键盘")],
+        [KeyboardButton("📊 檢視資料"), KeyboardButton("⚙️ 設定")],
+        [KeyboardButton("📚 幫助"), KeyboardButton("❌ 隱藏鍵盤")],
     ]
     reply_markup = ReplyKeyboardMarkup(
         keyboard,
         resize_keyboard=True,
         one_time_keyboard=False
     )
-    await update.message.reply_text("菜单已激活", reply_markup=reply_markup)
+    await update.message.reply_text("選單已啟用", reply_markup=reply_markup)
 
 async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """处理文本消息"""
+    """處理文字訊息"""
     text = update.message.text
-    if text == "📊 查看数据":
-        await update.message.reply_text("显示数据...")
-    elif text == "❌ 隐藏键盘":
-        await update.message.reply_text("已隐藏", reply_markup=ReplyKeyboardRemove())
+    if text == "📊 檢視資料":
+        await update.message.reply_text("顯示資料...")
+    elif text == "❌ 隱藏鍵盤":
+        await update.message.reply_text("已隱藏", reply_markup=ReplyKeyboardRemove())
 ```
 
 **Telethon：**
@@ -178,89 +178,89 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
 @client.on(events.NewMessage(pattern='/menu'))
 async def menu(event):
     buttons = [
-        [Button.text("📊 查看数据"), Button.text("⚙️ 设置")],
-        [Button.text("📚 帮助"), Button.text("❌ 隐藏键盘")]
+        [Button.text("📊 檢視資料"), Button.text("⚙️ 設定")],
+        [Button.text("📚 幫助"), Button.text("❌ 隱藏鍵盤")]
     ]
-    await event.respond("菜单已激活", buttons=buttons)
+    await event.respond("選單已啟用", buttons=buttons)
 
 @client.on(events.NewMessage)
 async def handle_text(event):
-    if event.text == "📊 查看数据":
-        await event.respond("显示数据...")
+    if event.text == "📊 檢視資料":
+        await event.respond("顯示資料...")
 ```
 
-### 3. Bot Command Menu 设置
+### 3. Bot Command Menu 設定
 
-**通过 BotFather：**
+**透過 BotFather：**
 ```
-1. 发送 /setcommands 到 @BotFather
-2. 选择你的 Bot
-3. 输入命令列表（每行格式：command - description）
+1. 傳送 /setcommands 到 @BotFather
+2. 選擇你的 Bot
+3. 輸入命令列表（每行格式：command - description）
 
-start - 启动机器人
-help - 获取帮助
-menu - 显示主菜单
-settings - 配置设置
+start - 啟動機器人
+help - 獲取幫助
+menu - 顯示主選單
+settings - 配置設定
 ```
 
-**通过 API（python-telegram-bot）：**
+**透過 API（python-telegram-bot）：**
 ```python
 from telegram import BotCommand
 
 async def set_commands(app: Application):
-    """设置命令菜单"""
+    """設定命令選單"""
     commands = [
-        BotCommand("start", "启动机器人"),
-        BotCommand("help", "获取帮助"),
-        BotCommand("menu", "显示主菜单"),
-        BotCommand("settings", "配置设置"),
+        BotCommand("start", "啟動機器人"),
+        BotCommand("help", "獲取幫助"),
+        BotCommand("menu", "顯示主選單"),
+        BotCommand("settings", "配置設定"),
     ]
     await app.bot.set_my_commands(commands)
 
-# 在启动时调用
+# 在啟動時呼叫
 app.post_init = set_commands
 ```
 
-### 4. 项目结构示例
+### 4. 專案結構示例
 
 ```
 telegram_bot/
-├── bot.py                    # 主程序
+├── bot.py                    # 主程式
 ├── config.py                 # 配置管理
 ├── requirements.txt
 ├── .env
 ├── handlers/
-│   ├── command_handlers.py   # 命令处理器
-│   ├── callback_handlers.py  # 回调处理器
-│   └── message_handlers.py   # 消息处理器
+│   ├── command_handlers.py   # 命令處理器
+│   ├── callback_handlers.py  # 回撥處理器
+│   └── message_handlers.py   # 訊息處理器
 ├── keyboards/
-│   ├── inline_keyboards.py   # 内联键盘布局
-│   └── reply_keyboards.py    # 回复键盘布局
+│   ├── inline_keyboards.py   # 內聯鍵盤佈局
+│   └── reply_keyboards.py    # 回覆鍵盤佈局
 └── utils/
-    ├── logger.py             # 日志
-    └── database.py           # 数据库
+    ├── logger.py             # 日誌
+    └── database.py           # 資料庫
 ```
 
-**模块化示例（keyboards/inline_keyboards.py）：**
+**模組化示例（keyboards/inline_keyboards.py）：**
 ```python
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 
 def get_main_menu():
-    """主菜单键盘"""
+    """主選單鍵盤"""
     return InlineKeyboardMarkup([
         [
-            InlineKeyboardButton("📊 数据", callback_data="data"),
-            InlineKeyboardButton("⚙️ 设置", callback_data="settings"),
+            InlineKeyboardButton("📊 資料", callback_data="data"),
+            InlineKeyboardButton("⚙️ 設定", callback_data="settings"),
         ],
-        [InlineKeyboardButton("📚 帮助", callback_data="help")],
+        [InlineKeyboardButton("📚 幫助", callback_data="help")],
     ])
 
 def get_data_menu():
-    """数据菜单键盘"""
+    """資料選單鍵盤"""
     return InlineKeyboardMarkup([
         [
-            InlineKeyboardButton("📈 实时", callback_data="data_realtime"),
-            InlineKeyboardButton("📊 历史", callback_data="data_history"),
+            InlineKeyboardButton("📈 即時", callback_data="data_realtime"),
+            InlineKeyboardButton("📊 歷史", callback_data="data_history"),
         ],
         [InlineKeyboardButton("⬅️ 返回", callback_data="back")],
     ])
@@ -268,39 +268,39 @@ def get_data_menu():
 
 ---
 
-## 最佳实践
+## 最佳實踐
 
-### 1. Handler 优先级
+### 1. Handler 優先順序
 
 ```python
-# 先注册先匹配，按从特殊到通用的顺序
+# 先註冊先匹配，按從特殊到通用的順序
 app.add_handler(CommandHandler("start", start))           # 1. 特定命令
-app.add_handler(CallbackQueryHandler(callback))           # 2. 回调查询
-app.add_handler(ConversationHandler(...))                 # 3. 对话流程
-app.add_handler(MessageHandler(filters.TEXT, text_msg))   # 4. 通用消息（最后）
+app.add_handler(CallbackQueryHandler(callback))           # 2. 回撥查詢
+app.add_handler(ConversationHandler(...))                 # 3. 對話流程
+app.add_handler(MessageHandler(filters.TEXT, text_msg))   # 4. 通用訊息（最後）
 ```
 
-### 2. 错误处理
+### 2. 錯誤處理
 
 ```python
 async def error_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """全局错误处理"""
-    logger.error(f"更新 {update} 引起错误", exc_info=context.error)
+    """全域性錯誤處理"""
+    logger.error(f"更新 {update} 引起錯誤", exc_info=context.error)
 
-    # 通知用户
+    # 通知使用者
     if update and update.effective_message:
-        await update.effective_message.reply_text("操作失败，请重试")
+        await update.effective_message.reply_text("操作失敗，請重試")
 
 app.add_error_handler(error_handler)
 ```
 
-### 3. 回调数据管理
+### 3. 回撥資料管理
 
 ```python
-# 使用结构化的 callback_data
+# 使用結構化的 callback_data
 callback_data = "action:page:item"  # 例如 "view:1:product_123"
 
-# 解析回调数据
+# 解析回撥資料
 async def callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
     parts = query.data.split(":")
@@ -310,31 +310,31 @@ async def callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await show_item(query, page, item)
 ```
 
-### 4. 键盘设计原则
+### 4. 鍵盤設計原則
 
-- **简洁**：每行最多 2-3 个按钮
-- **清晰**：使用 emoji 增强识别度
-- **一致**：保持统一的布局风格
-- **响应**：及时反馈用户操作
+- **簡潔**：每行最多 2-3 個按鈕
+- **清晰**：使用 emoji 增強識別度
+- **一致**：保持統一的佈局風格
+- **響應**：及時反饋使用者操作
 
-### 5. 安全考虑
+### 5. 安全考慮
 
 ```python
-# 验证用户权限
+# 驗證使用者許可權
 ADMIN_IDS = [123456789]
 
 async def admin_only(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
     if user_id not in ADMIN_IDS:
-        await update.message.reply_text("无权限")
+        await update.message.reply_text("無許可權")
         return
 
-    # 执行管理员操作
+    # 執行管理員操作
 ```
 
 ### 6. 部署方案
 
-**Webhook（推荐生产环境）：**
+**Webhook（推薦生產環境）：**
 ```python
 from flask import Flask, request
 
@@ -346,7 +346,7 @@ def webhook():
     application.update_queue.put(update)
     return "OK"
 
-# 设置 webhook
+# 設定 webhook
 bot.set_webhook(f"https://yourdomain.com/webhook")
 ```
 
@@ -367,7 +367,7 @@ Restart=always
 WantedBy=multi-user.target
 ```
 
-### 7. 常用库版本
+### 7. 常用庫版本
 
 ```txt
 # requirements.txt
@@ -379,26 +379,26 @@ httpx==0.25.2
 
 ---
 
-## 快速参考
+## 快速參考
 
-### Inline Keyboard 按钮类型
+### Inline Keyboard 按鈕型別
 
 ```python
-InlineKeyboardButton("文本", callback_data="data")     # 回调按钮
-InlineKeyboardButton("链接", url="https://...")        # URL按钮
-InlineKeyboardButton("切换", switch_inline_query="")   # 内联查询
-InlineKeyboardButton("登录", login_url=...)            # 登录按钮
-InlineKeyboardButton("支付", pay=True)                 # 支付按钮
-InlineKeyboardButton("应用", web_app=WebAppInfo(...))  # Mini App
+InlineKeyboardButton("文字", callback_data="data")     # 回撥按鈕
+InlineKeyboardButton("連結", url="https://...")        # URL按鈕
+InlineKeyboardButton("切換", switch_inline_query="")   # 內聯查詢
+InlineKeyboardButton("登入", login_url=...)            # 登入按鈕
+InlineKeyboardButton("支付", pay=True)                 # 支付按鈕
+InlineKeyboardButton("應用", web_app=WebAppInfo(...))  # Mini App
 ```
 
-### 常用事件类型
+### 常用事件型別
 
-- `events.NewMessage` - 新消息
-- `events.CallbackQuery` - 回调查询
-- `events.InlineQuery` - 内联查询
-- `events.ChatAction` - 群组动作
+- `events.NewMessage` - 新訊息
+- `events.CallbackQuery` - 回撥查詢
+- `events.InlineQuery` - 內聯查詢
+- `events.ChatAction` - 群組動作
 
 ---
 
-**这份指南涵盖了 Telegram Bot 按钮和键盘的所有核心实现！**
+**這份指南涵蓋了 Telegram Bot 按鈕和鍵盤的所有核心實現！**

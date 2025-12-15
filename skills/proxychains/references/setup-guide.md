@@ -1,8 +1,8 @@
-# Proxychains 安装和配置指南
+# Proxychains 安裝和配置指南
 
-## 安装 Proxychains
+## 安裝 Proxychains
 
-### Linux 系统
+### Linux 系統
 
 #### Ubuntu/Debian
 
@@ -10,124 +10,124 @@
 # 更新包列表
 sudo apt update
 
-# 安装 proxychains4
+# 安裝 proxychains4
 sudo apt install proxychains4
 
-# 验证安装
+# 驗證安裝
 proxychains4 --version
 ```
 
 #### CentOS/RHEL 7/8
 
 ```bash
-# 安装 EPEL 仓库
+# 安裝 EPEL 倉庫
 sudo yum install epel-release
 
-# 安装 proxychains-ng
+# 安裝 proxychains-ng
 sudo yum install proxychains-ng
 
-# 验证安装
+# 驗證安裝
 proxychains4 --version
 ```
 
 #### Fedora
 
 ```bash
-# 安装 proxychains-ng
+# 安裝 proxychains-ng
 sudo dnf install proxychains-ng
 
-# 验证安装
+# 驗證安裝
 proxychains4 --version
 ```
 
 #### Arch Linux
 
 ```bash
-# 安装 proxychains-ng
+# 安裝 proxychains-ng
 sudo pacman -S proxychains-ng
 
-# 验证安装
+# 驗證安裝
 proxychains4 --version
 ```
 
-#### 从源码编译（通用方法）
+#### 從原始碼編譯（通用方法）
 
 ```bash
-# 安装依赖
+# 安裝依賴
 sudo apt install build-essential git  # Debian/Ubuntu
 # 或
 sudo yum install gcc git make  # CentOS/RHEL
 
-# 克隆仓库
+# 克隆倉庫
 git clone https://github.com/haad/proxychains.git
 cd proxychains
 
-# 编译安装
+# 編譯安裝
 ./configure --prefix=/usr --sysconfdir=/etc
 make
 sudo make install
-sudo make install-config  # 安装默认配置文件
+sudo make install-config  # 安裝預設配置檔案
 
-# 验证安装
+# 驗證安裝
 proxychains4 --version
 ```
 
 ### macOS
 
 ```bash
-# 使用 Homebrew 安装
+# 使用 Homebrew 安裝
 brew install proxychains-ng
 
-# 验证安装
+# 驗證安裝
 proxychains4 --version
 ```
 
 ### WSL (Windows Subsystem for Linux)
 
 ```bash
-# 在 WSL 中安装（使用 Ubuntu 示例）
+# 在 WSL 中安裝（使用 Ubuntu 示例）
 sudo apt update
 sudo apt install proxychains4
 
-# 验证安装
+# 驗證安裝
 proxychains4 --version
 ```
 
 ---
 
-## 基础配置
+## 基礎配置
 
-### 配置文件位置
+### 配置檔案位置
 
-Proxychains 按以下顺序查找配置文件：
+Proxychains 按以下順序查詢配置檔案：
 
-1. `${PROXYCHAINS_CONF_FILE}` 环境变量指定的路径
-2. 命令行 `-f` 参数指定的路径
-3. `./proxychains.conf` (当前目录)
-4. `~/.proxychains/proxychains.conf` (用户主目录) **推荐**
-5. `/etc/proxychains.conf` (系统级)
+1. `${PROXYCHAINS_CONF_FILE}` 環境變數指定的路徑
+2. 命令列 `-f` 引數指定的路徑
+3. `./proxychains.conf` (當前目錄)
+4. `~/.proxychains/proxychains.conf` (使用者主目錄) **推薦**
+5. `/etc/proxychains.conf` (系統級)
 
-### 创建用户级配置（推荐）
+### 建立使用者級配置（推薦）
 
 ```bash
-# 创建配置目录
+# 建立配置目錄
 mkdir -p ~/.proxychains
 
-# 创建配置文件（针对 127.0.0.1:9910）
+# 建立配置檔案（針對 127.0.0.1:9910）
 cat > ~/.proxychains/proxychains.conf << 'EOF'
-# Proxychains 配置文件
+# Proxychains 配置檔案
 # 代理地址：127.0.0.1:9910
 
-# 代理链模式
+# 代理鏈模式
 strict_chain
 
-# 代理 DNS 请求
+# 代理 DNS 請求
 proxy_dns
 
-# DNS 设置
+# DNS 設定
 remote_dns_subnet 224
 
-# 超时设置（毫秒）
+# 超時設定（毫秒）
 tcp_read_time_out 15000
 tcp_connect_time_out 8000
 
@@ -136,14 +136,14 @@ tcp_connect_time_out 8000
 http 127.0.0.1 9910
 EOF
 
-# 设置权限
+# 設定許可權
 chmod 644 ~/.proxychains/proxychains.conf
 ```
 
-### 创建系统级配置（可选）
+### 建立系統級配置（可選）
 
 ```bash
-# 需要 root 权限
+# 需要 root 許可權
 sudo cat > /etc/proxychains.conf << 'EOF'
 strict_chain
 proxy_dns
@@ -155,93 +155,93 @@ tcp_connect_time_out 8000
 http 127.0.0.1 9910
 EOF
 
-# 设置权限
+# 設定許可權
 sudo chmod 644 /etc/proxychains.conf
 ```
 
 ---
 
-## 配置详解
+## 配置詳解
 
-### 代理链模式
+### 代理鏈模式
 
-在配置文件中只能选择一种模式：
+在配置檔案中只能選擇一種模式：
 
-#### strict_chain（严格链，推荐）
+#### strict_chain（嚴格鏈，推薦）
 
 ```conf
-# 严格按顺序使用所有代理
-# 所有代理必须在线，任何一个失败则整个链失败
+# 嚴格按順序使用所有代理
+# 所有代理必須線上，任何一個失敗則整個鏈失敗
 strict_chain
 ```
 
-**适用场景：**
-- 只有一个代理服务器
-- 需要确保所有代理都被使用
-- 对安全性要求高
+**適用場景：**
+- 只有一個代理伺服器
+- 需要確保所有代理都被使用
+- 對安全性要求高
 
-#### dynamic_chain（动态链）
+#### dynamic_chain（動態鏈）
 
 ```conf
-# 自动跳过离线代理
-# 至少需要一个可用代理
+# 自動跳過離線代理
+# 至少需要一個可用代理
 dynamic_chain
 ```
 
-**适用场景：**
-- 有多个代理服务器
-- 某些代理可能不稳定
-- 需要自动故障转移
+**適用場景：**
+- 有多個代理伺服器
+- 某些代理可能不穩定
+- 需要自動故障轉移
 
-#### random_chain（随机链）
+#### random_chain（隨機鏈）
 
 ```conf
-# 从列表中随机选择代理
+# 從列表中隨機選擇代理
 random_chain
-chain_len = 2  # 随机链长度（可选）
+chain_len = 2  # 隨機鏈長度（可選）
 ```
 
-**适用场景：**
-- 需要隐藏流量模式
-- 有多个代理可用
-- 对匿名性要求高
+**適用場景：**
+- 需要隱藏流量模式
+- 有多個代理可用
+- 對匿名性要求高
 
-### DNS 设置
+### DNS 設定
 
 ```conf
-# 通过代理服务器解析 DNS
+# 透過代理伺服器解析 DNS
 proxy_dns
 
-# DNS 解析使用的虚拟子网（1-255）
+# DNS 解析使用的虛擬子網（1-255）
 remote_dns_subnet 224
 
-# 可选：自定义 DNS 服务器（通过环境变量）
+# 可選：自定義 DNS 伺服器（透過環境變數）
 # export PROXY_DNS_SERVER=8.8.8.8
 ```
 
-### 超时设置
+### 超時設定
 
 ```conf
-# TCP 读取超时（毫秒）
+# TCP 讀取超時（毫秒）
 tcp_read_time_out 15000  # 15秒
 
-# TCP 连接超时（毫秒）
+# TCP 連線超時（毫秒）
 tcp_connect_time_out 8000  # 8秒
 ```
 
-**调优建议：**
-- 慢速网络：增加到 30000 和 15000
-- 快速网络：减少到 10000 和 5000
-- 本地代理：可以设置为 5000 和 3000
+**調優建議：**
+- 慢速網路：增加到 30000 和 15000
+- 快速網路：減少到 10000 和 5000
+- 本地代理：可以設定為 5000 和 3000
 
-### 日志设置
+### 日誌設定
 
 ```conf
-# 静默模式（不输出代理链信息）
+# 靜默模式（不輸出代理鏈資訊）
 quiet_mode
 ```
 
-**注意：** 调试时应注释掉此选项以查看详细输出。
+**注意：** 除錯時應註釋掉此選項以檢視詳細輸出。
 
 ---
 
@@ -257,29 +257,29 @@ quiet_mode
 ### HTTP 代理
 
 ```conf
-# 不需要认证
+# 不需要認證
 http 127.0.0.1 9910
 
-# 需要认证
+# 需要認證
 http 127.0.0.1 8080 username password
 ```
 
 ### SOCKS4 代理
 
 ```conf
-# 不需要认证
+# 不需要認證
 socks4 127.0.0.1 1080
 
-# SOCKS4 不支持用户认证
+# SOCKS4 不支援使用者認證
 ```
 
 ### SOCKS5 代理
 
 ```conf
-# 不需要认证
+# 不需要認證
 socks5 127.0.0.1 1080
 
-# 需要认证
+# 需要認證
 socks5 127.0.0.1 1080 username password
 ```
 
@@ -290,16 +290,16 @@ socks5 127.0.0.1 1080 username password
 # 主代理
 http 127.0.0.1 9910
 
-# 备用代理（strict_chain 模式下会按顺序使用）
-# 取消注释以启用
+# 備用代理（strict_chain 模式下會按順序使用）
+# 取消註釋以啟用
 #http 127.0.0.1 8080
 #socks5 127.0.0.1 1080
 ```
 
-### 代理链示例
+### 代理鏈示例
 
 ```conf
-# 多级代理（流量经过多个代理）
+# 多級代理（流量經過多個代理）
 strict_chain
 
 [ProxyList]
@@ -310,32 +310,32 @@ http proxy3.example.com 8080
 
 ---
 
-## 高级配置
+## 高階配置
 
-### 使用环境变量
+### 使用環境變數
 
 ```bash
-# SOCKS5 代理（简化配置）
+# SOCKS5 代理（簡化配置）
 export PROXYCHAINS_SOCKS5_HOST=127.0.0.1
 export PROXYCHAINS_SOCKS5_PORT=9910
 proxychains4 curl https://github.com
 
-# 指定配置文件
+# 指定配置檔案
 export PROXYCHAINS_CONF_FILE=~/.proxychains/custom.conf
 proxychains4 command
 
-# 自定义 DNS 服务器
+# 自定義 DNS 伺服器
 export PROXY_DNS_SERVER=8.8.8.8
 proxychains4 curl https://example.com
 ```
 
-### 多配置文件管理
+### 多配置檔案管理
 
 ```bash
-# 为不同场景创建不同配置文件
+# 為不同場景建立不同配置檔案
 mkdir -p ~/.proxychains
 
-# 国内代理配置
+# 國內代理配置
 cat > ~/.proxychains/cn.conf << 'EOF'
 strict_chain
 proxy_dns
@@ -343,7 +343,7 @@ proxy_dns
 http 127.0.0.1 9910
 EOF
 
-# 国外代理配置
+# 國外代理配置
 cat > ~/.proxychains/intl.conf << 'EOF'
 strict_chain
 proxy_dns
@@ -356,18 +356,18 @@ proxychains4 -f ~/.proxychains/cn.conf curl https://github.com
 proxychains4 -f ~/.proxychains/intl.conf curl https://google.com
 ```
 
-### 创建 Shell 别名
+### 建立 Shell 別名
 
 ```bash
-# 添加到 ~/.bashrc 或 ~/.zshrc
+# 新增到 ~/.bashrc 或 ~/.zshrc
 cat >> ~/.bashrc << 'EOF'
 
-# Proxychains 别名
+# Proxychains 別名
 alias pc='proxychains4'
 alias pccn='proxychains4 -f ~/.proxychains/cn.conf'
 alias pcintl='proxychains4 -f ~/.proxychains/intl.conf'
 
-# 常用命令别名
+# 常用命令別名
 alias pcgit='proxychains4 git'
 alias pcpip='proxychains4 pip'
 alias pcnpm='proxychains4 npm'
@@ -377,37 +377,37 @@ alias pcssh='proxychains4 ssh'
 
 EOF
 
-# 重新加载配置
+# 重新載入配置
 source ~/.bashrc
 ```
 
 ---
 
-## 测试配置
+## 測試配置
 
-### 基本连接测试
+### 基本連線測試
 
 ```bash
-# 测试 proxychains 是否工作
+# 測試 proxychains 是否工作
 proxychains4 curl https://ipinfo.io/json
 
-# 应该显示代理服务器的 IP 地址，而不是本机 IP
+# 應該顯示代理伺服器的 IP 地址，而不是本機 IP
 ```
 
-### 对比测试
+### 對比測試
 
 ```bash
 # 不使用代理的 IP
 curl https://ipinfo.io/json
 
-# 使用代理的 IP（应该不同）
+# 使用代理的 IP（應該不同）
 proxychains4 curl https://ipinfo.io/json
 ```
 
-### DNS 测试
+### DNS 測試
 
 ```bash
-# 测试 DNS 解析
+# 測試 DNS 解析
 proxychains4 nslookup google.com
 proxychains4 dig github.com
 
@@ -415,16 +415,16 @@ proxychains4 dig github.com
 proxyresolv google.com
 ```
 
-### 完整功能测试
+### 完整功能測試
 
 ```bash
-# HTTP 请求
+# HTTP 請求
 proxychains4 curl -I https://github.com
 
-# HTTPS 请求
+# HTTPS 請求
 proxychains4 curl https://www.google.com
 
-# SSH 连接（如果有测试服务器）
+# SSH 連線（如果有測試伺服器）
 proxychains4 ssh user@example.com
 
 # Git 克隆
@@ -433,12 +433,12 @@ proxychains4 git clone https://github.com/haad/proxychains.git /tmp/test-repo
 
 ---
 
-## 与代理软件集成
+## 與代理軟體整合
 
 ### V2Ray
 
 ```bash
-# 假设 V2Ray HTTP 代理端口是 10809
+# 假設 V2Ray HTTP 代理埠是 10809
 # 更新 proxychains 配置
 cat > ~/.proxychains/proxychains.conf << 'EOF'
 strict_chain
@@ -451,7 +451,7 @@ EOF
 ### Clash
 
 ```bash
-# 假设 Clash HTTP 代理端口是 7890
+# 假設 Clash HTTP 代理埠是 7890
 # 更新 proxychains 配置
 cat > ~/.proxychains/proxychains.conf << 'EOF'
 strict_chain
@@ -464,7 +464,7 @@ EOF
 ### Shadowsocks
 
 ```bash
-# 假设 Shadowsocks SOCKS5 端口是 1080
+# 假設 Shadowsocks SOCKS5 埠是 1080
 # 更新 proxychains 配置
 cat > ~/.proxychains/proxychains.conf << 'EOF'
 strict_chain
@@ -474,10 +474,10 @@ socks5 127.0.0.1 1080
 EOF
 ```
 
-### SSH 动态端口转发
+### SSH 動態埠轉發
 
 ```bash
-# 创建 SSH 动态端口转发（SOCKS5）
+# 建立 SSH 動態埠轉發（SOCKS5）
 ssh -fN -D 1080 user@remote-server
 
 # 配置 proxychains 使用 SSH 隧道
@@ -494,9 +494,9 @@ proxychains4 curl https://example.com
 
 ---
 
-## 常见配置模板
+## 常見配置模板
 
-### 模板 1: 单个 HTTP 代理（默认）
+### 模板 1: 單個 HTTP 代理（預設）
 
 ```conf
 strict_chain
@@ -509,7 +509,7 @@ tcp_connect_time_out 8000
 http 127.0.0.1 9910
 ```
 
-### 模板 2: 单个 SOCKS5 代理
+### 模板 2: 單個 SOCKS5 代理
 
 ```conf
 strict_chain
@@ -522,7 +522,7 @@ tcp_connect_time_out 8000
 socks5 127.0.0.1 1080
 ```
 
-### 模板 3: 多代理动态链（自动故障转移）
+### 模板 3: 多代理動態鏈（自動故障轉移）
 
 ```conf
 dynamic_chain
@@ -537,7 +537,7 @@ http 127.0.0.1 8080
 socks5 127.0.0.1 1080
 ```
 
-### 模板 4: 低延迟优化
+### 模板 4: 低延遲最佳化
 
 ```conf
 strict_chain
@@ -555,12 +555,12 @@ http 127.0.0.1 9910
 
 ## 持久化配置
 
-### 系统启动时自动使用代理
+### 系統啟動時自動使用代理
 
-**不推荐全局使用，仅对特定用户/命令使用**
+**不推薦全域性使用，僅對特定使用者/命令使用**
 
 ```bash
-# 创建启动脚本（示例）
+# 建立啟動指令碼（示例）
 cat > ~/start-with-proxy.sh << 'EOF'
 #!/bin/bash
 proxychains4 bash
@@ -569,10 +569,10 @@ EOF
 chmod +x ~/start-with-proxy.sh
 ```
 
-### 为特定应用创建包装脚本
+### 為特定應用建立包裝指令碼
 
 ```bash
-# Git 包装脚本
+# Git 包裝指令碼
 cat > ~/bin/git-proxy << 'EOF'
 #!/bin/bash
 proxychains4 git "$@"
@@ -588,16 +588,16 @@ git-proxy clone https://github.com/user/repo.git
 
 ## 故障排除配置
 
-如果遇到问题，使用此配置进行调试：
+如果遇到問題，使用此配置進行除錯：
 
 ```conf
-# 调试配置
+# 除錯配置
 strict_chain
 proxy_dns
 remote_dns_subnet 224
 tcp_read_time_out 30000
 tcp_connect_time_out 15000
-# 注释掉 quiet_mode 以查看详细输出
+# 註釋掉 quiet_mode 以檢視詳細輸出
 
 [ProxyList]
 http 127.0.0.1 9910
@@ -605,36 +605,36 @@ http 127.0.0.1 9910
 
 ---
 
-## 安全建议
+## 安全建議
 
-1. **配置文件权限**
+1. **配置檔案許可權**
    ```bash
    chmod 644 ~/.proxychains/proxychains.conf
    ```
 
-2. **不要在配置文件中明文存储密码**
-   - 如果必须使用认证，确保配置文件权限正确
-   - 考虑使用环境变量
+2. **不要在配置檔案中明文儲存密碼**
+   - 如果必須使用認證，確保配置檔案許可權正確
+   - 考慮使用環境變數
 
 3. **定期更新 proxychains**
    ```bash
    sudo apt update && sudo apt upgrade proxychains4
    ```
 
-4. **验证代理服务器可信度**
-   - 只使用信任的代理服务器
-   - 避免使用公共免费代理
+4. **驗證代理伺服器可信度**
+   - 只使用信任的代理伺服器
+   - 避免使用公共免費代理
 
 ---
 
 ## 下一步
 
-配置完成后：
+配置完成後：
 
-1. 阅读 `quick-reference.md` 了解常用命令
-2. 阅读 `troubleshooting.md` 了解问题解决
-3. 开始使用 proxychains4！
+1. 閱讀 `quick-reference.md` 瞭解常用命令
+2. 閱讀 `troubleshooting.md` 瞭解問題解決
+3. 開始使用 proxychains4！
 
 ---
 
-**提示：** 配置文件修改后立即生效，无需重启服务。
+**提示：** 配置檔案修改後立即生效，無需重啟服務。

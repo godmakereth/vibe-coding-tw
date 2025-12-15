@@ -1,1 +1,1 @@
-与 Claude 或 ChatGPT 对话
+與 Claude 或 ChatGPT 對話

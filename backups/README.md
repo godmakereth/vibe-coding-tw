@@ -1,53 +1,53 @@
-# 快速备份工具
+# 快速備份工具
 
-基于 `.gitignore` 规则的项目备份工具，自动排除不需要的文件。
+基於 `.gitignore` 規則的專案備份工具，自動排除不需要的檔案。
 
 ## 功能特性
 
-- 自动读取 `.gitignore` 规则
-- 支持取反规则（`!` 语法）
-- 目录级剪枝优化
-- 生成 `.tar.gz` 压缩包
-- 零依赖（仅使用 Python 内置模块）
+- 自動讀取 `.gitignore` 規則
+- 支援取反規則（`!` 語法）
+- 目錄級剪枝最佳化
+- 生成 `.tar.gz` 壓縮包
+- 零依賴（僅使用 Python 內建模組）
 
-## 文件结构
+## 檔案結構
 
 ```
 backups/
-├── 快速备份.py    # 核心备份引擎
-├── 一键备份.sh    # Shell 启动脚本
-└── README.md      # 本文档
+├── 快速備份.py    # 核心備份引擎
+├── 一鍵備份.sh    # Shell 啟動指令碼
+└── README.md      # 本文件
 ```
 
 ## 使用方法
 
 ```bash
-# 方式一：Shell 脚本（推荐）
-bash backups/一键备份.sh
+# 方式一：Shell 指令碼（推薦）
+bash backups/一鍵備份.sh
 
-# 方式二：直接运行 Python
-python3 backups/快速备份.py
+# 方式二：直接執行 Python
+python3 backups/快速備份.py
 
-# 指定输出文件
-python3 backups/快速备份.py -o my_backup.tar.gz
+# 指定輸出檔案
+python3 backups/快速備份.py -o my_backup.tar.gz
 
-# 指定项目目录
-python3 backups/快速备份.py -p /path/to/project
+# 指定專案目錄
+python3 backups/快速備份.py -p /path/to/project
 ```
 
-## 输出位置
+## 輸出位置
 
-默认输出到 `backups/gz/备份_YYYYMMDD_HHMMSS.tar.gz`
+預設輸出到 `backups/gz/備份_YYYYMMDD_HHMMSS.tar.gz`
 
-## 参数说明
+## 引數說明
 
-| 参数 | 说明 | 默认值 |
+| 引數 | 說明 | 預設值 |
 |------|------|--------|
-| `-p, --project` | 项目根目录 | 当前目录 |
-| `-o, --output` | 输出文件路径 | `backups/gz/备份_时间戳.tar.gz` |
-| `-g, --gitignore` | gitignore 文件路径 | `.gitignore` |
+| `-p, --project` | 專案根目錄 | 當前目錄 |
+| `-o, --output` | 輸出檔案路徑 | `backups/gz/備份_時間戳.tar.gz` |
+| `-g, --gitignore` | gitignore 檔案路徑 | `.gitignore` |
 
-## 依赖
+## 依賴
 
-- Python 3.x（无需额外包）
-- Bash（用于 Shell 脚本）
+- Python 3.x（無需額外包）
+- Bash（用於 Shell 指令碼）

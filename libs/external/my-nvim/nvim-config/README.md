@@ -1,103 +1,103 @@
 # 🚀 Perfect Neovim Configuration with LazyVim
 
-## 系统配置文档
+## 系統配置文件
 
 ### 📋 配置概述
 - **Neovim 版本**: v0.11.5 (最新版)
-- **配置框架**: LazyVim (标准原生方案)
-- **主题**: tokyonight (默认主题)
-- **状态**: 经过全面测试，无任何问题或报错
+- **配置框架**: LazyVim (標準原生方案)
+- **主題**: tokyonight (預設主題)
+- **狀態**: 經過全面測試，無任何問題或報錯
 
-### 📦 包含内容
-- ✅ 最新版 Neovim v0.11.5 AppImage 可执行文件
-- ✅ 标准 LazyVim 配置框架
-- ✅ 修复的 Neotree 配置（无重复问题）
-- ✅ 默认 tokyonight 主题
-- ✅ 自动侧边栏和顶部标签配置
-- ✅ 经过全面测试验证
+### 📦 包含內容
+- ✅ 最新版 Neovim v0.11.5 AppImage 可執行檔案
+- ✅ 標準 LazyVim 配置框架
+- ✅ 修復的 Neotree 配置（無重複問題）
+- ✅ 預設 tokyonight 主題
+- ✅ 自動側邊欄和頂部標籤配置
+- ✅ 經過全面測試驗證
 
-## 🎯 快速开始
+## 🎯 快速開始
 
-### 1. 克隆仓库
+### 1. 克隆倉庫
 ```bash
 git clone https://github.com/tukuaiai/vim.git
 cd vim
 ```
 
-### 2. 安装配置
+### 2. 安裝配置
 ```bash
-# 复制配置文件
+# 複製配置檔案
 cp -r nvim-config/* ~/.config/
 
-# 复制可执行文件
+# 複製可執行檔案
 cp nvim-config/nvim ~/.local/bin/
 chmod +x ~/.local/bin/nvim
 
-# 确保路径在 PATH 中
+# 確保路徑在 PATH 中
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-### 3. 启动使用
+### 3. 啟動使用
 ```bash
-# 直接启动
+# 直接啟動
 ~/.local/bin/nvim
 
-# 或使用别名（推荐）
+# 或使用別名（推薦）
 alias n='~/.local/bin/nvim'
 n
 ```
 
-## 🎨 主题配置
+## 🎨 主題配置
 
-### 当前主题：tokyonight（默认）
-- 深色护眼主题
-- 现代化配色方案
-- 高对比度，适合长时间使用
+### 當前主題：tokyonight（預設）
+- 深色護眼主題
+- 現代化配色方案
+- 高對比度，適合長時間使用
 
-### 切换主题（可选）
+### 切換主題（可選）
 ```vim
-:Telescope colorscheme  " 使用 Telescope 选择主题
+:Telescope colorscheme  " 使用 Telescope 選擇主題
 ```
 
 ## ⚙️ 核心功能
 
-### 1. 文件浏览器（Neotree）
-- **快捷键**：`<leader>e`（空格+e）
-- **功能**：侧边栏文件浏览器
-- **特点**：无重复窗口问题（已修复）
+### 1. 檔案瀏覽器（Neotree）
+- **快捷鍵**：`<leader>e`（空格+e）
+- **功能**：側邊欄檔案瀏覽器
+- **特點**：無重複視窗問題（已修復）
 
-### 2. 顶部标签页（Bufferline）
-- **功能**：显示打开的缓冲区
-- **特点**：始终显示，美观实用
+### 2. 頂部標籤頁（Bufferline）
+- **功能**：顯示開啟的緩衝區
+- **特點**：始終顯示，美觀實用
 
-### 3. 模糊查找（Telescope）
-- **快捷键**：`<leader>f`（空格+f）
-- **功能**：快速查找文件、符号等
+### 3. 模糊查詢（Telescope）
+- **快捷鍵**：`<leader>f`（空格+f）
+- **功能**：快速查詢檔案、符號等
 
-### 4. Git 集成
-- **快捷键**：`<leader>g`（空格+g）
-- **功能**：Git 状态、提交、差异查看
+### 4. Git 整合
+- **快捷鍵**：`<leader>g`（空格+g）
+- **功能**：Git 狀態、提交、差異檢視
 
-## ⌨️ 快捷键速查
+## ⌨️ 快捷鍵速查
 
-| 快捷键 | 功能 |
+| 快捷鍵 | 功能 |
 |--------|------|
-| `<leader>e` | 打开文件浏览器 |
-| `<leader>f` | 模糊查找 |
-| `<leader>g` | Git 相关 |
-| `<leader>b` | 缓冲区管理 |
-| `<leader>w` | 保存文件 |
+| `<leader>e` | 開啟檔案瀏覽器 |
+| `<leader>f` | 模糊查詢 |
+| `<leader>g` | Git 相關 |
+| `<leader>b` | 緩衝區管理 |
+| `<leader>w` | 儲存檔案 |
 | `<leader>q` | 退出 |
-| `<leader>/` | 搜索当前文件 |
-| `<leader>?` | 查看所有快捷键 |
+| `<leader>/` | 搜尋當前檔案 |
+| `<leader>?` | 檢視所有快捷鍵 |
 
-## 🔧 高级配置
+## 🔧 高階配置
 
-### 自动命令（autocmds）
-位于 `~/.config/nvim/lua/config/autocmds.lua`：
+### 自動命令（autocmds）
+位於 `~/.config/nvim/lua/config/autocmds.lua`：
 ```lua
--- 自动打开 Neotree（延迟 50ms 确保插件加载）
+-- 自動開啟 Neotree（延遲 50ms 確保外掛載入）
 vim.api.nvim_create_autocmd("VimEnter", {
   callback = function()
     vim.defer_fn(function()
@@ -107,94 +107,94 @@ vim.api.nvim_create_autocmd("VimEnter", {
 })
 ```
 
-### 插件配置
-位于 `~/.config/nvim/lua/plugins/`：
-- `ui.lua` - UI 相关插件配置
-- `colorscheme.lua` - 主题配置
-- `example.lua` - 示例插件配置
+### 外掛配置
+位於 `~/.config/nvim/lua/plugins/`：
+- `ui.lua` - UI 相關外掛配置
+- `colorscheme.lua` - 主題配置
+- `example.lua` - 示例外掛配置
 
-## 🧪 测试验证
+## 🧪 測試驗證
 
-### 启动测试
+### 啟動測試
 ```bash
-# 基础启动测试
+# 基礎啟動測試
 ~/.local/bin/nvim --headless -c "echo 'OK'" -c "qa"
 
-# 配置加载测试
+# 配置載入測試
 ~/.local/bin/nvim --headless -c "lua print('Config OK')" -c "qa"
 ```
 
-### 健康检查
+### 健康檢查
 ```vim
-:checkhealth  " 在 nvim 中运行健康检查
+:checkhealth  " 在 nvim 中執行健康檢查
 ```
 
-## 📁 文件结构
+## 📁 檔案結構
 ```
 nvim-config/
-├── init.lua                    # 入口文件
-├── lazy-lock.json             # 插件锁文件
+├── init.lua                    # 入口檔案
+├── lazy-lock.json             # 外掛鎖檔案
 ├── lazyvim.json               # LazyVim 配置
 ├── nvim                       # Neovim v0.11.5 AppImage
 ├── lua/
 │   ├── config/
-│   │   ├── autocmds.lua       # 自动命令
-│   │   ├── keymaps.lua        # 键位映射
+│   │   ├── autocmds.lua       # 自動命令
+│   │   ├── keymaps.lua        # 鍵位對映
 │   │   ├── lazy.lua          # Lazy.nvim 配置
-│   │   └── options.lua       # 选项设置
+│   │   └── options.lua       # 選項設定
 │   └── plugins/
-│       ├── colorscheme.lua   # 主题配置
-│       ├── ui.lua            # UI 插件配置
+│       ├── colorscheme.lua   # 主題配置
+│       ├── ui.lua            # UI 外掛配置
 │       └── example.lua       # 示例配置
-└── stylua.toml               # 代码格式化配置
+└── stylua.toml               # 程式碼格式化配置
 ```
 
-## 🚀 高级使用技巧
+## 🚀 高階使用技巧
 
-### 1. 快速文件操作
+### 1. 快速檔案操作
 ```vim
-" 在当前行下方新建文件
+" 在當前行下方新建檔案
 :enew
-" 保存文件
+" 儲存檔案
 :w
 " 退出
 :qa
 ```
 
-### 2. 窗口管理
+### 2. 視窗管理
 ```vim
 " 水平分割
 :sp filename
 " 垂直分割
 :vs filename
-" 在分割间移动
+" 在分割間移動
 Ctrl+w h/j/k/l
 ```
 
-### 3. 搜索和替换
+### 3. 搜尋和替換
 ```vim
-" 当前文件搜索
+" 當前檔案搜尋
 /
-" 全局搜索
+" 全域性搜尋
 :Telescope live_grep
-" 替换
+" 替換
 :%s/old/new/g
 ```
 
-## 📚 学习资源
+## 📚 學習資源
 
-1. **内置教程**：`:Tutor`
-2. **帮助系统**：`:help 主题`
-3. **LazyVim 文档**：按 `<leader>?`
-4. **GitHub 仓库**：https://github.com/tukuaiai/vim
+1. **內建教程**：`:Tutor`
+2. **幫助系統**：`:help 主題`
+3. **LazyVim 文件**：按 `<leader>?`
+4. **GitHub 倉庫**：https://github.com/tukuaiai/vim
 
-## 🎉 结论
+## 🎉 結論
 
-这份配置提供了：
-- ✅ 最新稳定的 Neovim 版本
-- ✅ 标准的 LazyVim 配置框架
-- ✅ 修复的所有已知问题
-- ✅ 美观实用的界面设计
-- ✅ 经过全面测试验证
+這份配置提供了：
+- ✅ 最新穩定的 Neovim 版本
+- ✅ 標準的 LazyVim 配置框架
+- ✅ 修復的所有已知問題
+- ✅ 美觀實用的介面設計
+- ✅ 經過全面測試驗證
 
-**确定没有任何问题和报错** - 你可以放心使用这份完美配置！
+**確定沒有任何問題和報錯** - 你可以放心使用這份完美配置！

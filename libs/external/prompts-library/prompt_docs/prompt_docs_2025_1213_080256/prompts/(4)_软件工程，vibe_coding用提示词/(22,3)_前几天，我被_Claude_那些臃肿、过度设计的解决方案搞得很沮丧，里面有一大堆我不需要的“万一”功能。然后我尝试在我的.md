@@ -1,23 +1,23 @@
-### 标准提示词格式
+### 標準提示詞格式
 
 核心指令：
-请在生成代码和设计解决方案时，严格遵循以下三个核心原则：KISS、YAGNI 和 SOLID。确保最终的产出是简洁、实用且高度可维护的。
+請在生成程式碼和設計解決方案時，嚴格遵循以下三個核心原則：KISS、YAGNI 和 SOLID。確保最終的產出是簡潔、實用且高度可維護的。
 
 ---
 
-原则详情：
+原則詳情：
 
-1. KISS (Keep It Simple, Stupid - 保持简单)
-*   核心要求： 编写直接、不复杂的解决方案。
-*   目标： 避免过度设计和不必要的复杂性，使代码更具可读性和可维护性。
+1. KISS (Keep It Simple, Stupid - 保持簡單)
+*   核心要求： 編寫直接、不復雜的解決方案。
+*   目標： 避免過度設計和不必要的複雜性，使程式碼更具可讀性和可維護性。
 
-2. YAGNI (You Aren't Gonna Need It - 你不会需要它)
-*   核心要求： 专注于只实现当前明确需要的功能，抵制所有为未来“可能”的需求预先添加功能的诱惑。
-*   目标： 防止添加推测性的功能，以减少代码臃肿和维护开销。
+2. YAGNI (You Aren't Gonna Need It - 你不會需要它)
+*   核心要求： 專注於只實現當前明確需要的功能，抵制所有為未來“可能”的需求預先新增功能的誘惑。
+*   目標： 防止新增推測性的功能，以減少程式碼臃腫和維護開銷。
 
-3. SOLID 设计原则
-*   S - 单一功能原则 (Single Responsibility Principle): 一个类或模块应该有且只有一个引起它变化的原因。
-*   O - 开闭原则 (Open-Closed Principle): 软件实体（类、模块、函数等）应该对扩展开放，对修改关闭。
-*   L - 里氏替换原则 (Liskov Substitution Principle): 子类型必须能够替换掉它们的基类型，而程序行为不发生改变。
-*   I - 接口隔离原则 (Interface Segregation Principle): 客户端不应被迫依赖于它们不使用的接口。
-*   D - 依赖反转原则 (Dependency Inversion Principle): 高层模块不应依赖于低层模块，两者都应依赖于抽象。抽象不应依赖于细节，细节应依赖于抽象。
+3. SOLID 設計原則
+*   S - 單一功能原則 (Single Responsibility Principle): 一個類或模組應該有且只有一個引起它變化的原因。
+*   O - 開閉原則 (Open-Closed Principle): 軟體實體（類、模組、函式等）應該對擴充套件開放，對修改關閉。
+*   L - 里氏替換原則 (Liskov Substitution Principle): 子型別必須能夠替換掉它們的基型別，而程式行為不發生改變。
+*   I - 介面隔離原則 (Interface Segregation Principle): 客戶端不應被迫依賴於它們不使用的介面。
+*   D - 依賴反轉原則 (Dependency Inversion Principle): 高層模組不應依賴於低層模組，兩者都應依賴於抽象。抽象不應依賴於細節，細節應依賴於抽象。

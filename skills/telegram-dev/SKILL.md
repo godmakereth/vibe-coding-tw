@@ -1,78 +1,78 @@
 ---
 name: telegram-dev
-description: Telegram 生态开发全栈指南 - 涵盖 Bot API、Mini Apps (Web Apps)、MTProto 客户端开发。包括消息处理、支付、内联模式、Webhook、认证、存储、传感器 API 等完整开发资源。
+description: Telegram 生態開發全棧指南 - 涵蓋 Bot API、Mini Apps (Web Apps)、MTProto 客戶端開發。包括訊息處理、支付、內聯模式、Webhook、認證、儲存、感測器 API 等完整開發資源。
 ---
 
-# Telegram 生态开发技能
+# Telegram 生態開發技能
 
-全面的 Telegram 开发指南，涵盖 Bot 开发、Mini Apps (Web Apps)、客户端开发的完整技术栈。
+全面的 Telegram 開發指南，涵蓋 Bot 開發、Mini Apps (Web Apps)、客戶端開發的完整技術棧。
 
-## 何时使用此技能
+## 何時使用此技能
 
-当需要以下帮助时使用此技能：
-- 开发 Telegram Bot（消息机器人）
-- 创建 Telegram Mini Apps（小程序）
-- 构建自定义 Telegram 客户端
-- 集成 Telegram 支付和业务功能
-- 实现 Webhook 和长轮询
-- 使用 Telegram 认证和存储
-- 处理消息、媒体和文件
-- 实现内联模式和键盘
+當需要以下幫助時使用此技能：
+- 開發 Telegram Bot（訊息機器人）
+- 建立 Telegram Mini Apps（小程式）
+- 構建自定義 Telegram 客戶端
+- 整合 Telegram 支付和業務功能
+- 實現 Webhook 和長輪詢
+- 使用 Telegram 認證和儲存
+- 處理訊息、媒體和檔案
+- 實現內聯模式和鍵盤
 
-## Telegram 开发生态概览
+## Telegram 開發生態概覽
 
 ### 三大核心 API
 
-1. **Bot API** - 创建机器人程序
-   - HTTP 接口，简单易用
-   - 自动处理加密和通信
-   - 适合：聊天机器人、自动化工具
+1. **Bot API** - 建立機器人程式
+   - HTTP 介面，簡單易用
+   - 自動處理加密和通訊
+   - 適合：聊天機器人、自動化工具
 
-2. **Mini Apps API** (Web Apps) - 创建 Web 应用
-   - JavaScript 接口
-   - 在 Telegram 内运行
-   - 适合：小程序、游戏、电商
+2. **Mini Apps API** (Web Apps) - 建立 Web 應用
+   - JavaScript 介面
+   - 在 Telegram 內執行
+   - 適合：小程式、遊戲、電商
 
-3. **Telegram API & TDLib** - 创建客户端
-   - 完整的 Telegram 协议实现
-   - 支持所有平台
-   - 适合：自定义客户端、企业应用
+3. **Telegram API & TDLib** - 建立客戶端
+   - 完整的 Telegram 協議實現
+   - 支援所有平臺
+   - 適合：自定義客戶端、企業應用
 
-## Bot API 开发
+## Bot API 開發
 
-### 快速开始
+### 快速開始
 
-**API 端点：**
+**API 端點：**
 ```
 https://api.telegram.org/bot<TOKEN>/METHOD_NAME
 ```
 
-**获取 Bot Token：**
-1. 与 @BotFather 对话
-2. 发送 `/newbot`
-3. 按提示设置名称
-4. 获取 token
+**獲取 Bot Token：**
+1. 與 @BotFather 對話
+2. 傳送 `/newbot`
+3. 按提示設定名稱
+4. 獲取 token
 
-**第一个 Bot (Python)：**
+**第一個 Bot (Python)：**
 ```python
 import requests
 
 BOT_TOKEN = "your_bot_token_here"
 API_URL = f"https://api.telegram.org/bot{BOT_TOKEN}"
 
-# 发送消息
+# 傳送訊息
 def send_message(chat_id, text):
     url = f"{API_URL}/sendMessage"
     data = {"chat_id": chat_id, "text": text}
     return requests.post(url, json=data)
 
-# 获取更新（长轮询）
+# 獲取更新（長輪詢）
 def get_updates(offset=None):
     url = f"{API_URL}/getUpdates"
     params = {"offset": offset, "timeout": 30}
     return requests.get(url, params=params).json()
 
-# 主循环
+# 主迴圈
 offset = None
 while True:
     updates = get_updates(offset)
@@ -80,8 +80,8 @@ while True:
         chat_id = update["message"]["chat"]["id"]
         text = update["message"]["text"]
         
-        # 回复消息
-        send_message(chat_id, f"你说了：{text}")
+        # 回覆訊息
+        send_message(chat_id, f"你說了：{text}")
         
         offset = update["update_id"] + 1
 ```
@@ -89,39 +89,39 @@ while True:
 ### 核心 API 方法
 
 **更新管理：**
-- `getUpdates` - 长轮询获取更新
-- `setWebhook` - 设置 Webhook
-- `deleteWebhook` - 删除 Webhook
-- `getWebhookInfo` - 查询 Webhook 状态
+- `getUpdates` - 長輪詢獲取更新
+- `setWebhook` - 設定 Webhook
+- `deleteWebhook` - 刪除 Webhook
+- `getWebhookInfo` - 查詢 Webhook 狀態
 
-**消息操作：**
-- `sendMessage` - 发送文本消息
-- `sendPhoto` / `sendVideo` / `sendDocument` - 发送媒体
-- `sendAudio` / `sendVoice` - 发送音频
-- `sendLocation` / `sendVenue` - 发送位置
-- `editMessageText` - 编辑消息
-- `deleteMessage` - 删除消息
-- `forwardMessage` / `copyMessage` - 转发/复制消息
+**訊息操作：**
+- `sendMessage` - 傳送文字訊息
+- `sendPhoto` / `sendVideo` / `sendDocument` - 傳送媒體
+- `sendAudio` / `sendVoice` - 傳送音訊
+- `sendLocation` / `sendVenue` - 傳送位置
+- `editMessageText` - 編輯訊息
+- `deleteMessage` - 刪除訊息
+- `forwardMessage` / `copyMessage` - 轉發/複製訊息
 
-**交互元素：**
-- `sendPoll` - 发送投票（最多 12 个选项）
-- 内联键盘 (InlineKeyboardMarkup)
-- 回复键盘 (ReplyKeyboardMarkup)
-- `answerCallbackQuery` - 响应回调查询
+**互動元素：**
+- `sendPoll` - 傳送投票（最多 12 個選項）
+- 內聯鍵盤 (InlineKeyboardMarkup)
+- 回覆鍵盤 (ReplyKeyboardMarkup)
+- `answerCallbackQuery` - 響應回撥查詢
 
-**文件操作：**
-- `getFile` - 获取文件信息
-- `downloadFile` - 下载文件
-- 支持最大 2GB 文件（本地 Bot API 模式）
+**檔案操作：**
+- `getFile` - 獲取檔案資訊
+- `downloadFile` - 下載檔案
+- 支援最大 2GB 檔案（本地 Bot API 模式）
 
 **支付功能：**
-- `sendInvoice` - 发送发票
-- `answerPreCheckoutQuery` - 处理支付
+- `sendInvoice` - 傳送發票
+- `answerPreCheckoutQuery` - 處理支付
 - Telegram Stars 支付（最高 10,000 Stars）
 
 ### Webhook 配置
 
-**设置 Webhook：**
+**設定 Webhook：**
 ```python
 import requests
 
@@ -149,7 +149,7 @@ def webhook():
     chat_id = update["message"]["chat"]["id"]
     text = update["message"]["text"]
     
-    # 发送回复
+    # 傳送回覆
     requests.post(
         f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
         json={"chat_id": chat_id, "text": f"收到: {text}"}
@@ -162,24 +162,24 @@ if __name__ == '__main__':
 ```
 
 **Webhook 要求：**
-- 必须使用 HTTPS
-- 支持 TLS 1.2+
-- 端口：443, 80, 88, 8443
-- 公共可访问的 URL
+- 必須使用 HTTPS
+- 支援 TLS 1.2+
+- 埠：443, 80, 88, 8443
+- 公共可訪問的 URL
 
-### 内联键盘
+### 內聯鍵盤
 
-**创建内联键盘：**
+**建立內聯鍵盤：**
 ```python
 def send_inline_keyboard(chat_id):
     keyboard = {
         "inline_keyboard": [
             [
-                {"text": "按钮 1", "callback_data": "btn1"},
-                {"text": "按钮 2", "callback_data": "btn2"}
+                {"text": "按鈕 1", "callback_data": "btn1"},
+                {"text": "按鈕 2", "callback_data": "btn2"}
             ],
             [
-                {"text": "打开链接", "url": "https://example.com"}
+                {"text": "開啟連結", "url": "https://example.com"}
             ]
         ]
     }
@@ -188,53 +188,53 @@ def send_inline_keyboard(chat_id):
         f"{API_URL}/sendMessage",
         json={
             "chat_id": chat_id,
-            "text": "选择一个选项：",
+            "text": "選擇一個選項：",
             "reply_markup": keyboard
         }
     )
 ```
 
-**处理回调：**
+**處理回撥：**
 ```python
 def handle_callback_query(callback_query):
     query_id = callback_query["id"]
     data = callback_query["data"]
     chat_id = callback_query["message"]["chat"]["id"]
     
-    # 响应回调
+    # 響應回撥
     requests.post(
         f"{API_URL}/answerCallbackQuery",
-        json={"callback_query_id": query_id, "text": f"你点击了 {data}"}
+        json={"callback_query_id": query_id, "text": f"你點選了 {data}"}
     )
     
-    # 更新消息
+    # 更新訊息
     requests.post(
         f"{API_URL}/editMessageText",
         json={
             "chat_id": chat_id,
             "message_id": callback_query["message"]["message_id"],
-            "text": f"你选择了：{data}"
+            "text": f"你選擇了：{data}"
         }
     )
 ```
 
-### 内联模式
+### 內聯模式
 
-**配置内联模式：**
-与 @BotFather 对话，发送 `/setinline`
+**配置內聯模式：**
+與 @BotFather 對話，傳送 `/setinline`
 
-**处理内联查询：**
+**處理內聯查詢：**
 ```python
 def handle_inline_query(inline_query):
     query_id = inline_query["id"]
     query_text = inline_query["query"]
     
-    # 创建结果
+    # 建立結果
     results = [
         {
             "type": "article",
             "id": "1",
-            "title": "结果 1",
+            "title": "結果 1",
             "input_message_content": {
                 "message_text": f"你搜索了：{query_text}"
             }
@@ -247,7 +247,7 @@ def handle_inline_query(inline_query):
     )
 ```
 
-## Mini Apps (Web Apps) 开发
+## Mini Apps (Web Apps) 開發
 
 ### 初始化 Mini App
 
@@ -263,34 +263,34 @@ def handle_inline_query(inline_query):
 </head>
 <body>
     <h1>Telegram Mini App</h1>
-    <button id="mainBtn">主按钮</button>
+    <button id="mainBtn">主按鈕</button>
     
     <script>
-        // 获取 Telegram WebApp 对象
+        // 獲取 Telegram WebApp 物件
         const tg = window.Telegram.WebApp;
         
-        // 通知 Telegram 应用已准备好
+        // 通知 Telegram 應用已準備好
         tg.ready();
         
-        // 展开到全屏
+        // 展開到全屏
         tg.expand();
         
-        // 显示用户信息
+        // 顯示使用者資訊
         const user = tg.initDataUnsafe?.user;
         if (user) {
-            console.log("用户名:", user.first_name);
-            console.log("用户ID:", user.id);
+            console.log("使用者名稱:", user.first_name);
+            console.log("使用者ID:", user.id);
         }
         
-        // 配置主按钮
+        // 配置主按鈕
         tg.MainButton.text = "提交";
         tg.MainButton.show();
         tg.MainButton.onClick(() => {
-            // 发送数据到 Bot
+            // 傳送資料到 Bot
             tg.sendData(JSON.stringify({action: "submit"}));
         });
         
-        // 添加返回按钮
+        // 新增返回按鈕
         tg.BackButton.show();
         tg.BackButton.onClick(() => {
             tg.close();
@@ -302,22 +302,22 @@ def handle_inline_query(inline_query):
 
 ### Mini App 核心 API
 
-**WebApp 对象主要属性：**
+**WebApp 物件主要屬性：**
 ```javascript
-// 初始化数据
-tg.initData           // 原始初始化字符串
-tg.initDataUnsafe     // 解析后的对象
+// 初始化資料
+tg.initData           // 原始初始化字串
+tg.initDataUnsafe     // 解析後的物件
 
-// 用户和主题
-tg.initDataUnsafe.user       // 用户信息
-tg.themeParams                // 主题颜色
+// 使用者和主題
+tg.initDataUnsafe.user       // 使用者資訊
+tg.themeParams                // 主題顏色
 tg.colorScheme                // 'light' 或 'dark'
 
-// 状态
+// 狀態
 tg.isExpanded         // 是否全屏
 tg.isFullscreen       // 是否全屏
-tg.viewportHeight     // 视口高度
-tg.platform           // 平台类型
+tg.viewportHeight     // 視口高度
+tg.platform           // 平臺型別
 
 // 版本
 tg.version            // WebApp 版本
@@ -325,45 +325,45 @@ tg.version            // WebApp 版本
 
 **主要方法：**
 ```javascript
-// 窗口控制
-tg.ready()            // 标记应用准备就绪
-tg.expand()           // 展开到全高度
-tg.close()            // 关闭 Mini App
-tg.requestFullscreen() // 请求全屏
+// 視窗控制
+tg.ready()            // 標記應用準備就緒
+tg.expand()           // 展開到全高度
+tg.close()            // 關閉 Mini App
+tg.requestFullscreen() // 請求全屏
 
-// 数据发送
-tg.sendData(data)     // 发送数据到 Bot
+// 資料傳送
+tg.sendData(data)     // 傳送資料到 Bot
 
-// 导航
-tg.openLink(url)      // 打开外部链接
-tg.openTelegramLink(url) // 打开 Telegram 链接
+// 導航
+tg.openLink(url)      // 開啟外部連結
+tg.openTelegramLink(url) // 開啟 Telegram 連結
 
-// 对话框
-tg.showPopup(params, callback)  // 显示弹窗
-tg.showAlert(message)           // 显示警告
-tg.showConfirm(message)         // 显示确认
+// 對話方塊
+tg.showPopup(params, callback)  // 顯示彈窗
+tg.showAlert(message)           // 顯示警告
+tg.showConfirm(message)         // 顯示確認
 
 // 分享
-tg.shareMessage(message)        // 分享消息
-tg.shareUrl(url)                // 分享链接
+tg.shareMessage(message)        // 分享訊息
+tg.shareUrl(url)                // 分享連結
 ```
 
-### UI 控件
+### UI 控制元件
 
-**主按钮 (MainButton)：**
+**主按鈕 (MainButton)：**
 ```javascript
-tg.MainButton.setText("点击我");
+tg.MainButton.setText("點選我");
 tg.MainButton.show();
 tg.MainButton.enable();
-tg.MainButton.showProgress();  // 显示加载
+tg.MainButton.showProgress();  // 顯示載入
 tg.MainButton.hideProgress();
 
 tg.MainButton.onClick(() => {
-    console.log("主按钮被点击");
+    console.log("主按鈕被點選");
 });
 ```
 
-**次要按钮 (SecondaryButton)：**
+**次要按鈕 (SecondaryButton)：**
 ```javascript
 tg.SecondaryButton.setText("取消");
 tg.SecondaryButton.show();
@@ -372,56 +372,56 @@ tg.SecondaryButton.onClick(() => {
 });
 ```
 
-**返回按钮 (BackButton)：**
+**返回按鈕 (BackButton)：**
 ```javascript
 tg.BackButton.show();
 tg.BackButton.onClick(() => {
-    // 返回逻辑
+    // 返回邏輯
 });
 ```
 
-**触觉反馈：**
+**觸覺反饋：**
 ```javascript
 tg.HapticFeedback.impactOccurred('light');  // light, medium, heavy
 tg.HapticFeedback.notificationOccurred('success'); // success, warning, error
 tg.HapticFeedback.selectionChanged();
 ```
 
-### 存储 API
+### 儲存 API
 
-**云存储：**
+**雲端儲存：**
 ```javascript
-// 保存数据
+// 儲存資料
 tg.CloudStorage.setItem('key', 'value', (error, success) => {
-    if (success) console.log('保存成功');
+    if (success) console.log('儲存成功');
 });
 
-// 获取数据
+// 獲取資料
 tg.CloudStorage.getItem('key', (error, value) => {
     console.log('值:', value);
 });
 
-// 删除数据
+// 刪除資料
 tg.CloudStorage.removeItem('key');
 
-// 获取所有键
+// 獲取所有鍵
 tg.CloudStorage.getKeys((error, keys) => {
-    console.log('所有键:', keys);
+    console.log('所有鍵:', keys);
 });
 ```
 
-**本地存储：**
+**本地儲存：**
 ```javascript
-// 普通本地存储
+// 普通本地儲存
 localStorage.setItem('key', 'value');
 const value = localStorage.getItem('key');
 
-// 安全存储（需要生物识别）
+// 安全儲存（需要生物識別）
 tg.SecureStorage.setItem('secret', 'value', callback);
 tg.SecureStorage.getItem('secret', callback);
 ```
 
-### 生物识别认证
+### 生物識別認證
 
 ```javascript
 const bioManager = tg.BiometricManager;
@@ -429,45 +429,45 @@ const bioManager = tg.BiometricManager;
 // 初始化
 bioManager.init(() => {
     if (bioManager.isInited) {
-        console.log('支持的类型:', bioManager.biometricType);
+        console.log('支援的型別:', bioManager.biometricType);
         // 'finger', 'face', 'unknown'
         
         if (bioManager.isAccessGranted) {
-            // 已授权，可以使用
+            // 已授權，可以使用
         } else {
-            // 请求授权
-            bioManager.requestAccess({reason: '需要验证身份'}, (success) => {
+            // 請求授權
+            bioManager.requestAccess({reason: '需要驗證身份'}, (success) => {
                 if (success) {
-                    console.log('授权成功');
+                    console.log('授權成功');
                 }
             });
         }
     }
 });
 
-// 执行认证
-bioManager.authenticate({reason: '确认操作'}, (success, token) => {
+// 執行認證
+bioManager.authenticate({reason: '確認操作'}, (success, token) => {
     if (success) {
-        console.log('认证成功，token:', token);
+        console.log('認證成功，token:', token);
     }
 });
 ```
 
-### 位置和传感器
+### 位置和感測器
 
-**获取位置：**
+**獲取位置：**
 ```javascript
 tg.LocationManager.init(() => {
     if (tg.LocationManager.isInited) {
         tg.LocationManager.getLocation((location) => {
-            console.log('纬度:', location.latitude);
-            console.log('经度:', location.longitude);
+            console.log('緯度:', location.latitude);
+            console.log('經度:', location.longitude);
         });
     }
 });
 ```
 
-**加速度计：**
+**加速度計：**
 ```javascript
 tg.Accelerometer.start({refresh_rate: 100}, (started) => {
     if (started) {
@@ -481,15 +481,15 @@ tg.Accelerometer.start({refresh_rate: 100}, (started) => {
 tg.Accelerometer.stop();
 ```
 
-**陀螺仪：**
+**陀螺儀：**
 ```javascript
 tg.Gyroscope.start({refresh_rate: 100}, callback);
 tg.Gyroscope.onEvent((event) => {
-    console.log('旋转速度:', event.x, event.y, event.z);
+    console.log('旋轉速度:', event.x, event.y, event.z);
 });
 ```
 
-**设备方向：**
+**裝置方向：**
 ```javascript
 tg.DeviceOrientation.start({refresh_rate: 100}, callback);
 tg.DeviceOrientation.onEvent((event) => {
@@ -497,9 +497,9 @@ tg.DeviceOrientation.onEvent((event) => {
 });
 ```
 
-### 支付集成
+### 支付整合
 
-**发起支付 (Telegram Stars)：**
+**發起支付 (Telegram Stars)：**
 ```javascript
 tg.openInvoice('https://t.me/$invoice_link', (status) => {
     if (status === 'paid') {
@@ -507,21 +507,21 @@ tg.openInvoice('https://t.me/$invoice_link', (status) => {
     } else if (status === 'cancelled') {
         console.log('支付取消');
     } else if (status === 'failed') {
-        console.log('支付失败');
+        console.log('支付失敗');
     }
 });
 ```
 
-### 数据验证
+### 資料驗證
 
-**服务器端验证 initData (Python)：**
+**伺服器端驗證 initData (Python)：**
 ```python
 import hmac
 import hashlib
 from urllib.parse import parse_qs
 
 def validate_init_data(init_data, bot_token):
-    # 解析数据
+    # 解析資料
     parsed = parse_qs(init_data)
     received_hash = parsed.get('hash', [''])[0]
     
@@ -535,14 +535,14 @@ def validate_init_data(init_data, bot_token):
     data_check_arr.sort()
     data_check_string = '\n'.join(data_check_arr)
     
-    # 计算密钥
+    # 計算金鑰
     secret_key = hmac.new(
         b"WebAppData",
         bot_token.encode(),
         hashlib.sha256
     ).digest()
     
-    # 计算哈希
+    # 計算雜湊
     calculated_hash = hmac.new(
         secret_key,
         data_check_string.encode(),
@@ -552,14 +552,14 @@ def validate_init_data(init_data, bot_token):
     return calculated_hash == received_hash
 ```
 
-### 启动 Mini App
+### 啟動 Mini App
 
-**从键盘按钮：**
+**從鍵盤按鈕：**
 ```python
 keyboard = {
     "keyboard": [[
         {
-            "text": "打开应用",
+            "text": "開啟應用",
             "web_app": {"url": "https://yourdomain.com/app"}
         }
     ]],
@@ -570,33 +570,33 @@ requests.post(
     f"{API_URL}/sendMessage",
     json={
         "chat_id": chat_id,
-        "text": "点击按钮打开应用",
+        "text": "點選按鈕開啟應用",
         "reply_markup": keyboard
     }
 )
 ```
 
-**从内联按钮：**
+**從內聯按鈕：**
 ```python
 keyboard = {
     "inline_keyboard": [[
         {
-            "text": "启动应用",
+            "text": "啟動應用",
             "web_app": {"url": "https://yourdomain.com/app"}
         }
     ]]
 }
 ```
 
-**从菜单按钮：**
-与 @BotFather 对话：
+**從選單按鈕：**
+與 @BotFather 對話：
 ```
 /setmenubutton
-→ 选择你的 Bot
+→ 選擇你的 Bot
 → 提供 URL: https://yourdomain.com/app
 ```
 
-## 客户端开发 (TDLib)
+## 客戶端開發 (TDLib)
 
 ### 使用 TDLib
 
@@ -613,13 +613,13 @@ tg = Telegram(
 
 tg.login()
 
-# 发送消息
+# 傳送訊息
 result = tg.send_message(
     chat_id=123456789,
     text='Hello from TDLib!'
 )
 
-# 获取聊天列表
+# 獲取聊天列表
 result = tg.get_chats()
 result.wait()
 chats = result.update
@@ -629,132 +629,132 @@ print(chats)
 tg.stop()
 ```
 
-### MTProto 协议
+### MTProto 協議
 
-**特点：**
+**特點：**
 - 端到端加密
-- 高性能
-- 支持所有 Telegram 功能
-- 需要 API ID/Hash（从 https://my.telegram.org 获取）
+- 高效能
+- 支援所有 Telegram 功能
+- 需要 API ID/Hash（從 https://my.telegram.org 獲取）
 
-## 最佳实践
+## 最佳實踐
 
-### Bot 开发
+### Bot 開發
 
-1. **错误处理**
+1. **錯誤處理**
    ```python
    try:
        response = requests.post(url, json=data, timeout=10)
        response.raise_for_status()
    except requests.exceptions.RequestException as e:
-       print(f"请求失败: {e}")
+       print(f"請求失敗: {e}")
    ```
 
 2. **速率限制**
-   - 群组消息：最多 20 条/分钟
-   - 私聊消息：最多 30 条/秒
-   - 全局限制：避免过于频繁
+   - 群組訊息：最多 20 條/分鐘
+   - 私聊訊息：最多 30 條/秒
+   - 全侷限制：避免過於頻繁
 
-3. **使用 Webhook 而非长轮询**
+3. **使用 Webhook 而非長輪詢**
    - 更高效
-   - 更低延迟
-   - 更好的可扩展性
+   - 更低延遲
+   - 更好的可擴充套件性
 
-4. **数据验证**
-   - 始终验证 initData
-   - 不要信任客户端数据
-   - 服务器端验证所有操作
+4. **資料驗證**
+   - 始終驗證 initData
+   - 不要信任客戶端資料
+   - 伺服器端驗證所有操作
 
-### Mini Apps 开发
+### Mini Apps 開發
 
-1. **响应式设计**
+1. **響應式設計**
    ```javascript
-   // 监听主题变化
+   // 監聽主題變化
    tg.onEvent('themeChanged', () => {
        document.body.style.backgroundColor = tg.themeParams.bg_color;
    });
    
-   // 监听视口变化
+   // 監聽視口變化
    tg.onEvent('viewportChanged', () => {
        console.log('新高度:', tg.viewportHeight);
    });
    ```
 
-2. **性能优化**
+2. **效能最佳化**
    - 最小化 JavaScript 包大小
-   - 使用懒加载
-   - 优化图片和资源
+   - 使用懶載入
+   - 最佳化圖片和資源
 
-3. **用户体验**
-   - 适配深色/浅色主题
-   - 使用原生 UI 控件（MainButton 等）
-   - 提供触觉反馈
-   - 快速响应用户操作
+3. **使用者體驗**
+   - 適配深色/淺色主題
+   - 使用原生 UI 控制元件（MainButton 等）
+   - 提供觸覺反饋
+   - 快速響應使用者操作
 
-4. **安全考虑**
-   - HTTPS 强制
-   - 验证 initData
-   - 不在客户端存储敏感信息
-   - 使用 SecureStorage 存储密钥
+4. **安全考慮**
+   - HTTPS 強制
+   - 驗證 initData
+   - 不在客戶端儲存敏感資訊
+   - 使用 SecureStorage 儲存金鑰
 
-## 常用库和工具
+## 常用庫和工具
 
 ### Python
-- `python-telegram-bot` - 功能强大的 Bot 框架
-- `aiogram` - 异步 Bot 框架
-- `telethon` / `pyrogram` - MTProto 客户端
+- `python-telegram-bot` - 功能強大的 Bot 框架
+- `aiogram` - 非同步 Bot 框架
+- `telethon` / `pyrogram` - MTProto 客戶端
 
 ### Node.js
-- `node-telegram-bot-api` - Bot API 包装器
-- `telegraf` - 现代 Bot 框架
-- `grammy` - 轻量级框架
+- `node-telegram-bot-api` - Bot API 包裝器
+- `telegraf` - 現代 Bot 框架
+- `grammy` - 輕量級框架
 
-### 其他语言
+### 其他語言
 - PHP: `telegram-bot-sdk`
 - Go: `telegram-bot-api`
 - Java: `TelegramBots`
 - C#: `Telegram.Bot`
 
-## 参考资源
+## 參考資源
 
-### 官方文档
+### 官方文件
 - Bot API: https://core.telegram.org/bots/api
 - Mini Apps: https://core.telegram.org/bots/webapps
 - Mini Apps Platform: https://docs.telegram-mini-apps.com
 - Telegram API: https://core.telegram.org
 
-### GitHub 仓库
-- Bot API 服务器: https://github.com/tdlib/telegram-bot-api
-- Android 客户端: https://github.com/DrKLO/Telegram
-- Desktop 客户端: https://github.com/telegramdesktop/tdesktop
-- 官方组织: https://github.com/orgs/TelegramOfficial/repositories
+### GitHub 倉庫
+- Bot API 伺服器: https://github.com/tdlib/telegram-bot-api
+- Android 客戶端: https://github.com/DrKLO/Telegram
+- Desktop 客戶端: https://github.com/telegramdesktop/tdesktop
+- 官方組織: https://github.com/orgs/TelegramOfficial/repositories
 
 ### 工具
-- @BotFather - 创建和管理 Bot
-- https://my.telegram.org - 获取 API ID/Hash
-- Telegram Web App 测试环境
+- @BotFather - 建立和管理 Bot
+- https://my.telegram.org - 獲取 API ID/Hash
+- Telegram Web App 測試環境
 
-## 参考文件
+## 參考檔案
 
-此技能包含详细的 Telegram 开发资源索引和完整实现模板：
+此技能包含詳細的 Telegram 開發資源索引和完整實現模板：
 
-- **index.md** - 完整的资源链接和快速导航
-- **Telegram_Bot_按钮和键盘实现模板.md** - 交互式按钮和键盘实现指南（404 行，12 KB）
-  - 三种按钮类型详解（Inline/Reply/Command Menu）
-  - python-telegram-bot 和 Telethon 双实现对比
-  - 完整的即用代码示例和项目结构
-  - Handler 系统、错误处理和部署方案
-- **动态视图对齐实现文档.md** - Telegram 数据展示指南（407 行，12 KB）
-  - 智能动态对齐算法（三步法，O(n×m) 复杂度）
-  - 等宽字体环境的完美对齐方案
-  - 智能数值格式化系统（B/M/K 自动缩写）
-  - 排行榜和数据表格专业展示
+- **index.md** - 完整的資源連結和快速導航
+- **Telegram_Bot_按鈕和鍵盤實現模板.md** - 互動式按鈕和鍵盤實現指南（404 行，12 KB）
+  - 三種按鈕型別詳解（Inline/Reply/Command Menu）
+  - python-telegram-bot 和 Telethon 雙實現對比
+  - 完整的即用程式碼示例和專案結構
+  - Handler 系統、錯誤處理和部署方案
+- **動態檢視對齊實現文件.md** - Telegram 資料展示指南（407 行，12 KB）
+  - 智慧動態對齊演算法（三步法，O(n×m) 複雜度）
+  - 等寬字型環境的完美對齊方案
+  - 智慧數值格式化系統（B/M/K 自動縮寫）
+  - 排行榜和資料表格專業展示
 
-这些精简指南提供了核心的 Telegram Bot 开发解决方案：
-- 按钮和键盘交互的所有实现方式
-- 消息和数据的专业格式化展示
-- 实用的最佳实践和快速参考
+這些精簡指南提供了核心的 Telegram Bot 開發解決方案：
+- 按鈕和鍵盤互動的所有實現方式
+- 訊息和資料的專業格式化展示
+- 實用的最佳實踐和快速參考
 
 ---
 
-**使用此技能掌握 Telegram 生态的全栈开发！**
+**使用此技能掌握 Telegram 生態的全棧開發！**

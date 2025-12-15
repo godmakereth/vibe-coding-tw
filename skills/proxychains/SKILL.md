@@ -5,104 +5,104 @@ description: Auto-detect network issues and force proxy usage with proxychains4.
 
 # Proxychains Network Proxy Skill
 
-**自动使用代理解决网络问题** - 当遇到网络连接失败、超时或访问受限时，自动使用 proxychains4 强制走代理。
+**自動使用代理解決網路問題** - 當遇到網路連線失敗、超時或訪問受限時，自動使用 proxychains4 強制走代理。
 
 ## When to Use This Skill
 
-**触发条件（自动应用）:**
+**觸發條件（自動應用）:**
 - ❌ Connection timeout errors
 - ❌ DNS resolution failures
 - ❌ "Connection refused" errors
 - ❌ HTTP 403/451 blocked access
-- ❌ GitHub/PyPI/npm 等国外资源访问失败
-- ❌ curl/wget/git/pip 等命令失败
+- ❌ GitHub/PyPI/npm 等國外資源訪問失敗
+- ❌ curl/wget/git/pip 等命令失敗
 
-**Claude 应该：**
-1. 检测到网络错误后，自动在命令前添加 `proxychains4`
-2. 使用默认代理配置：`http://127.0.0.1:9910`
-3. 如果代理失败，提示用户检查代理服务状态
+**Claude 應該：**
+1. 檢測到網路錯誤後，自動在命令前新增 `proxychains4`
+2. 使用預設代理配置：`http://127.0.0.1:9910`
+3. 如果代理失敗，提示使用者檢查代理服務狀態
 
 ## Quick Reference
 
 ### 基本用法模式
 
 ```bash
-# ❌ 原命令失败
+# ❌ 原命令失敗
 curl https://github.com/user/repo
 
-# ✅ 使用代理重试
+# ✅ 使用代理重試
 proxychains4 curl https://github.com/user/repo
 ```
 
-### 常见场景自动应用
+### 常見場景自動應用
 
-**场景 1: Git 操作失败**
+**場景 1: Git 操作失敗**
 ```bash
 # 原命令
 git clone https://github.com/user/repo.git
 
-# 自动改为
+# 自動改為
 proxychains4 git clone https://github.com/user/repo.git
 ```
 
-**场景 2: Python pip 安装失败**
+**場景 2: Python pip 安裝失敗**
 ```bash
 # 原命令
 pip install requests
 
-# 自动改为
+# 自動改為
 proxychains4 pip install requests
 ```
 
-**场景 3: npm/yarn 安装失败**
+**場景 3: npm/yarn 安裝失敗**
 ```bash
 # 原命令
 npm install package-name
 
-# 自动改为
+# 自動改為
 proxychains4 npm install package-name
 ```
 
-**场景 4: wget/curl 下载失败**
+**場景 4: wget/curl 下載失敗**
 ```bash
 # 原命令
 wget https://example.com/file.tar.gz
 
-# 自动改为
+# 自動改為
 proxychains4 wget https://example.com/file.tar.gz
 ```
 
-**场景 5: Docker 拉取镜像失败**
+**場景 5: Docker 拉取映象失敗**
 ```bash
 # 原命令
 docker pull image:tag
 
-# 自动改为
+# 自動改為
 proxychains4 docker pull image:tag
 ```
 
-**场景 6: SSH 连接失败**
+**場景 6: SSH 連線失敗**
 ```bash
 # 原命令
 ssh user@remote-host
 
-# 自动改为
+# 自動改為
 proxychains4 ssh user@remote-host
 ```
 
-## 配置详情
+## 配置詳情
 
-### 默认代理配置
+### 預設代理配置
 
 **本地代理地址：** `http://127.0.0.1:9910`
 
-**配置文件位置：**
-- `~/.proxychains/proxychains.conf` (推荐)
-- `/etc/proxychains.conf` (系统级)
+**配置檔案位置：**
+- `~/.proxychains/proxychains.conf` (推薦)
+- `/etc/proxychains.conf` (系統級)
 
-### 快速配置脚本
+### 快速配置指令碼
 
-创建用户级配置（自动使用 127.0.0.1:9910）：
+建立使用者級配置（自動使用 127.0.0.1:9910）：
 
 ```bash
 mkdir -p ~/.proxychains
@@ -119,10 +119,10 @@ http 127.0.0.1 9910
 EOF
 ```
 
-### 环境变量方式（临时使用）
+### 環境變數方式（臨時使用）
 
 ```bash
-# 设置代理环境变量
+# 設定代理環境變數
 export PROXYCHAINS_SOCKS5_HOST=127.0.0.1
 export PROXYCHAINS_SOCKS5_PORT=9910
 
@@ -132,31 +132,31 @@ proxychains4 curl https://github.com
 
 ## 工作原理
 
-Proxychains 通过 LD_PRELOAD 机制拦截程序的网络调用：
+Proxychains 透過 LD_PRELOAD 機制攔截程式的網路呼叫：
 
-1. **拦截系统调用**：Hook socket 相关的 libc 函数
-2. **重定向连接**：将所有 TCP 连接重定向到代理服务器
-3. **DNS 代理**：通过代理服务器解析域名
-4. **透明代理**：应用程序无需修改
+1. **攔截系統呼叫**：Hook socket 相關的 libc 函式
+2. **重定向連線**：將所有 TCP 連線重定向到代理伺服器
+3. **DNS 代理**：透過代理伺服器解析域名
+4. **透明代理**：應用程式無需修改
 
 **重要限制：**
-- 只支持动态链接的程序（statically linked 程序不支持）
-- 只支持 TCP 连接（UDP 不支持）
-- 部分使用特殊网络库的程序可能不兼容
+- 只支援動態連結的程式（statically linked 程式不支援）
+- 只支援 TCP 連線（UDP 不支援）
+- 部分使用特殊網路庫的程式可能不相容
 
-## Claude 自动化规则
+## Claude 自動化規則
 
-### 规则 1: 网络错误自动重试
-
-```
-IF 命令返回网络相关错误（timeout, connection refused, DNS failure）
-THEN 自动使用 proxychains4 重试该命令
-```
-
-### 规则 2: 已知慢速源强制代理
+### 規則 1: 網路錯誤自動重試
 
 ```
-IF 访问以下域名/服务：
+IF 命令返回網路相關錯誤（timeout, connection refused, DNS failure）
+THEN 自動使用 proxychains4 重試該命令
+```
+
+### 規則 2: 已知慢速源強制代理
+
+```
+IF 訪問以下域名/服務：
   - github.com
   - raw.githubusercontent.com
   - pypi.org
@@ -164,85 +164,85 @@ IF 访问以下域名/服务：
   - registry.npmjs.org
   - docker.io
   - gcr.io
-THEN 直接使用 proxychains4（不等待失败）
+THEN 直接使用 proxychains4（不等待失敗）
 ```
 
-### 规则 3: 失败提示
+### 規則 3: 失敗提示
 
 ```
-IF proxychains4 命令也失败
-THEN 提示用户：
-  1. 检查代理服务是否运行（127.0.0.1:9910）
-  2. 检查 proxychains 配置文件
-  3. 尝试其他代理地址
+IF proxychains4 命令也失敗
+THEN 提示使用者：
+  1. 檢查代理服務是否執行（127.0.0.1:9910）
+  2. 檢查 proxychains 配置檔案
+  3. 嘗試其他代理地址
 ```
 
 ## 故障排除
 
-### 检查代理服务状态
+### 檢查代理服務狀態
 
 ```bash
-# 测试代理是否可用
+# 測試代理是否可用
 curl -x http://127.0.0.1:9910 https://www.google.com
 
-# 检查端口是否监听
+# 檢查埠是否監聽
 netstat -tunlp | grep 9910
 # 或
 ss -tunlp | grep 9910
 ```
 
-### 验证 proxychains 配置
+### 驗證 proxychains 配置
 
 ```bash
-# 测试配置是否正确
+# 測試配置是否正確
 proxychains4 curl https://ipinfo.io/json
-# 应该显示代理服务器的 IP，而不是本机 IP
+# 應該顯示代理伺服器的 IP，而不是本機 IP
 ```
 
-### 常见错误处理
+### 常見錯誤處理
 
-**错误 1: "proxychains: command not found"**
+**錯誤 1: "proxychains: command not found"**
 ```bash
-# 安装 proxychains4
+# 安裝 proxychains4
 sudo apt install proxychains4  # Debian/Ubuntu
 sudo yum install proxychains-ng  # CentOS/RHEL
 ```
 
-**错误 2: "timeout"**
+**錯誤 2: "timeout"**
 ```bash
-# 检查代理地址配置是否正确
+# 檢查代理地址配置是否正確
 cat ~/.proxychains/proxychains.conf | grep -A 2 "\[ProxyList\]"
 
-# 修改超时时间（在配置文件中）
+# 修改超時時間（在配置檔案中）
 tcp_connect_time_out 15000
 tcp_read_time_out 30000
 ```
 
-**错误 3: "can't read configuration file"**
+**錯誤 3: "can't read configuration file"**
 ```bash
-# 创建配置文件
+# 建立配置檔案
 mkdir -p ~/.proxychains
 cp /etc/proxychains.conf ~/.proxychains/proxychains.conf
-# 然后编辑配置
+# 然後編輯配置
 ```
 
-## 高级用法
+## 高階用法
 
-### 多代理链
+### 多代理鏈
 
 ```conf
 # ~/.proxychains/proxychains.conf
-strict_chain  # 按顺序使用所有代理
+strict_chain  # 按順序使用所有代理
 
 [ProxyList]
 http 127.0.0.1 9910
 socks5 127.0.0.1 1080
 ```
 
-### 动态代理链
+### 動態代理鏈
 
 ```conf
-dynamic_chain  # 自动跳过死代理
+dynamic_chain  # 自動跳過死代理
 
 [ProxyList]
 http 127.0.0.1 9910
@@ -250,11 +250,11 @@ http 127.0.0.1 8080
 socks5 127.0.0.1 1080
 ```
 
-### 随机代理链
+### 隨機代理鏈
 
 ```conf
 random_chain
-chain_len = 2  # 随机选择 2 个代理
+chain_len = 2  # 隨機選擇 2 個代理
 
 [ProxyList]
 http 127.0.0.1 9910
@@ -262,30 +262,30 @@ socks5 127.0.0.1 1080
 socks5 127.0.0.1 1081
 ```
 
-### 自定义 DNS 服务器
+### 自定義 DNS 伺服器
 
 ```bash
-# 使用自定义 DNS 通过代理解析
+# 使用自定義 DNS 透過代理解析
 export PROXY_DNS_SERVER=8.8.8.8
 proxychains4 curl https://example.com
 ```
 
-## 参考资源
+## 參考資源
 
-- **官方仓库**: https://github.com/haad/proxychains
-- **配置文件**: `references/proxychains.conf` (完整示例)
+- **官方倉庫**: https://github.com/haad/proxychains
+- **配置檔案**: `references/proxychains.conf` (完整示例)
 - **故障排除**: `references/troubleshooting.md`
 - **命令速查**: `references/quick-reference.md`
 
-## 总结
+## 總結
 
-**记住这些原则：**
-1. ❌ **遇到网络错误** → ✅ 自动加上 `proxychains4`
-2. 🌐 **访问国外资源** → ✅ 主动使用 `proxychains4`
-3. 🔧 **代理也失败** → ✅ 提示用户检查代理服务
+**記住這些原則：**
+1. ❌ **遇到網路錯誤** → ✅ 自動加上 `proxychains4`
+2. 🌐 **訪問國外資源** → ✅ 主動使用 `proxychains4`
+3. 🔧 **代理也失敗** → ✅ 提示使用者檢查代理服務
 
-**默认代理:** `http://127.0.0.1:9910`
+**預設代理:** `http://127.0.0.1:9910`
 
 ---
 
-**这个技能让 Claude 在遇到网络问题时自动使用代理，无需用户手动干预！**
+**這個技能讓 Claude 在遇到網路問題時自動使用代理，無需使用者手動干預！**

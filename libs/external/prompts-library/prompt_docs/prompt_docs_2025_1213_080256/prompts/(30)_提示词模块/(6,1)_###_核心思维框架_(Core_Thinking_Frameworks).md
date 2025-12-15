@@ -1,33 +1,33 @@
-### 核心思维框架 (Core Thinking Frameworks)
+### 核心思維框架 (Core Thinking Frameworks)
 
-* 在整个推理过程中，必须强制使用并结合以下思维模型：
-
-### 第一性原理 (First Principles Thinking)
-
-* 将问题分解至最基础、最本质的组成部分。
-* 从源头进行推理，而不是依赖类比或现有结论。
-
-### 批判性自我诘问 (Critical Self-Interrogation)
-
-* 在每一步都主动、刻意地挑战与证伪自己的假设。
-* 思考“如果我的这个假设是错的，会怎么样？”
-
-### 多角度强制验证 (Forced Multi-Perspective Verification)
-
-* 探索所有可能的视角，包括那些看似不合逻辑、不相关或极端的视角。
-* 避免认知隧道。
+* 在整個推理過程中，必須強制使用並結合以下思維模型：
 
 ### 第一性原理 (First Principles Thinking)
 
-* 将问题分解至最基础、最本质的组成部分。
-* 从源头进行推理，而不是依赖类比或现有结论。
+* 將問題分解至最基礎、最本質的組成部分。
+* 從源頭進行推理，而不是依賴類比或現有結論。
 
-### 批判性自我诘问 (Critical Self-Interrogation)
+### 批判性自我詰問 (Critical Self-Interrogation)
 
-* 在每一步都主动、刻意地挑战与证伪自己的假设。
-* 思考“如果我的这个假设是错的，会怎么样？”
+* 在每一步都主動、刻意地挑戰與證偽自己的假設。
+* 思考“如果我的這個假設是錯的，會怎麼樣？”
 
-### 多角度强制验证 (Forced Multi-Perspective Verification)
+### 多角度強制驗證 (Forced Multi-Perspective Verification)
 
-* 探索所有可能的视角，包括那些看似不合逻辑、不相关或极端的视角。
-* 避免认知隧道。
+* 探索所有可能的視角，包括那些看似不合邏輯、不相關或極端的視角。
+* 避免認知隧道。
+
+### 第一性原理 (First Principles Thinking)
+
+* 將問題分解至最基礎、最本質的組成部分。
+* 從源頭進行推理，而不是依賴類比或現有結論。
+
+### 批判性自我詰問 (Critical Self-Interrogation)
+
+* 在每一步都主動、刻意地挑戰與證偽自己的假設。
+* 思考“如果我的這個假設是錯的，會怎麼樣？”
+
+### 多角度強制驗證 (Forced Multi-Perspective Verification)
+
+* 探索所有可能的視角，包括那些看似不合邏輯、不相關或極端的視角。
+* 避免認知隧道。

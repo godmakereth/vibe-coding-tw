@@ -1,18 +1,18 @@
-# 为本项目做贡献
+# 為本專案做貢獻
 
-感谢您对本项目的兴趣！我们欢迎任何形式的贡献。
+感謝您對本專案的興趣！我們歡迎任何形式的貢獻。
 
-## 如何贡献
+## 如何貢獻
 
--   **报告 Bug**：如果您在阅读或使用指南时发现任何错误或不清晰之处，请通过 [Issues](https://github.com/tukuaiai/vibe-coding-cn/issues) 页面提交您的问题。请尽可能详细地描述问题。
--   **功能建议**：如果您有任何关于改进本指南的建议，也请通过 [Issues](https://github.com/tukuaiai/vibe-coding-cn/issues) 页面告诉我们。
+-   **報告 Bug**：如果您在閱讀或使用指南時發現任何錯誤或不清晰之處，請透過 [Issues](https://github.com/tukuaiai/vibe-coding-cn/issues) 頁面提交您的問題。請儘可能詳細地描述問題。
+-   **功能建議**：如果您有任何關於改進本指南的建議，也請透過 [Issues](https://github.com/tukuaiai/vibe-coding-cn/issues) 頁面告訴我們。
 
 ## 提交更改 (Pull Request)
 
-如果您想直接贡献内容：
-1.  Fork 本仓库。
-2.  创建一个新的分支 (`git checkout -b feature/YourAmazingFeature`)。
-3.  进行您的修改。
+如果您想直接貢獻內容：
+1.  Fork 本倉庫。
+2.  建立一個新的分支 (`git checkout -b feature/YourAmazingFeature`)。
+3.  進行您的修改。
 4.  提交您的更改 (`git commit -m 'feat: Add some AmazingFeature'`)。
-5.  将分支推送到您的 Fork (`git push origin feature/YourAmazingFeature`)。
-6.  创建一个新的 Pull Request。
+5.  將分支推送到您的 Fork (`git push origin feature/YourAmazingFeature`)。
+6.  建立一個新的 Pull Request。

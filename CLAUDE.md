@@ -23,7 +23,7 @@ python3 main.py
 make lint
 
 # Create a full project backup (respects .gitignore)
-bash backups/一键备份.sh
+bash backups/一鍵備份.sh
 ```
 
 ## Architecture & Structure
@@ -50,4 +50,4 @@ When modifying this repository:
 1.  Follow the existing prompt and skill categorization systems.
 2.  Use the `prompts-library` tool to maintain consistency when updating prompts.
 3.  Run `make lint` after changing any Markdown files.
-4.  Run a backup with `bash backups/一键备份.sh` before any major refactoring.
+4.  Run a backup with `bash backups/一鍵備份.sh` before any major refactoring.
