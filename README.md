@@ -14,18 +14,47 @@
 
 **一個透過與 AI 結對程式設計，將想法變為現實的終極工作站**
 
+## 🌏 繁體中文版本說明
+
+> **本專案為繁體中文（台灣正體）版本**
+> 基於 [tukuaiai/vibe-coding-cn](https://github.com/tukuaiai/vibe-coding-cn) 使用 OpenCC 轉換而成
+
+### 📋 關於此版本
+
+- **轉換範圍**：764 個 Markdown 文件 + 1 個 Excel 提示詞庫（97 個工作表）
+- **轉換標準**：使用 OpenCC (s2twp.json) 台灣正體標準
+- **維護者**：[@godmakereth](https://github.com/godmakereth)
+- **原作者**：[@tukuaiai](https://github.com/tukuaiai) / [@123olp](https://x.com/123olp)
+
+### 🔄 主要轉換示例
+
+| 簡體中文 | 繁體中文 |
+|---------|---------|
+| 项目 | 專案 |
+| 结对编程 | 結對程式設計 |
+| 代码库 | 程式碼庫 |
+| 软件工程 | 軟體工程 |
+| 数据库 | 資料庫 |
+| 文件 | 檔案 |
+
+### ⭐ 支援原作者
+
+如果您覺得這個專案有幫助，請：
+- ⭐ Star [原始專案](https://github.com/tukuaiai/vibe-coding-cn)
+- ⭐ Star [繁體中文版](https://github.com/godmakereth/vibe-coding-tw)
+- 加入 [Telegram 交流群](https://t.me/glue_coding) 與社群互動
+
 ---
 
 <!--
   徽章區域 (BADGES)
 -->
 <p>
-  <a href="https://github.com/tukuaiai/vibe-coding-cn/actions"><img src="https://img.shields.io/github/actions/workflow/status/tukuaiai/vibe-coding-cn/main.yml?style=for-the-badge" alt="構建狀態"></a>
-  <a href="https://github.com/tukuaiai/vibe-coding-cn/releases"><img src="https://img.shields.io/github/v/release/tukuaiai/vibe-coding-cn?style=for-the-badge" alt="最新版本"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/tukuaiai/vibe-coding-cn?style=for-the-badge" alt="許可證"></a>
-  <a href="https://github.com/tukuaiai/vibe-coding-cn"><img src="https://img.shields.io/github/languages/top/tukuaiai/vibe-coding-cn?style=for-the-badge" alt="主要語言"></a>
-  <a href="https://github.com/tukuaiai/vibe-coding-cn"><img src="https://img.shields.io/github/languages/code-size/tukuaiai/vibe-coding-cn?style=for-the-badge" alt="程式碼大小"></a>
-  <a href="https://github.com/tukuaiai/vibe-coding-cn/graphs/contributors"><img src="https://img.shields.io/github/contributors/tukuaiai/vibe-coding-cn?style=for-the-badge" alt="貢獻者"></a>
+  <a href="https://github.com/godmakereth/vibe-coding-tw"><img src="https://img.shields.io/badge/版本-繁體中文-blue?style=for-the-badge" alt="繁體中文版"></a>
+  <a href="https://github.com/tukuaiai/vibe-coding-cn"><img src="https://img.shields.io/badge/原始專案-簡體中文-green?style=for-the-badge" alt="原始專案"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/godmakereth/vibe-coding-tw?style=for-the-badge" alt="許可證"></a>
+  <a href="https://github.com/godmakereth/vibe-coding-tw"><img src="https://img.shields.io/github/languages/code-size/godmakereth/vibe-coding-tw?style=for-the-badge" alt="程式碼大小"></a>
+  <a href="https://github.com/godmakereth/vibe-coding-tw/stargazers"><img src="https://img.shields.io/github/stars/godmakereth/vibe-coding-tw?style=for-the-badge" alt="Stars"></a>
   <a href="https://t.me/glue_coding"><img src="https://img.shields.io/badge/chat-telegram-blue?style=for-the-badge&logo=telegram" alt="交流群"></a>
 </p>
 
